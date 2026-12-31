@@ -7,7 +7,7 @@
 **Release criteria.** The thresholds were set before the first result.
 
 | Metric | Minimum | Reason |
-|---|---|---|
+|:--------------|:----|:-----------------------------|
 | Macro-F1 | 0.75 | Every category goes to a different team, so all count equally |
 | Access permission recall | 0.80 | Missing these is the failure scenario in the proposal |
 | Lowest recall of any class | 0.60 | A good average must not hide a class the model cannot recognise |
@@ -17,7 +17,8 @@ The test uses message templates never seen in training. My first model scored 0.
 
 **Approval.** A passing model is registered as a `candidate`. A person reviews its metrics and adds the alias `approved-vN`. The deployment workflow refuses any version without it, has no permission to add it, and also waits for a reviewer in GitHub.
 
-**Foundation model safety.**
+**Foundation model safety.** There are checks on both sides of the Gemini call.
+
 - *Before the call:* local rules and Sensitive Data Protection remove personal data and secrets, and the result is scanned again. Model Armor screens the text for prompt injection.
 - *After the call:* our code checks the format, that evidence is quoted word for word, that numbers appear in the log, and that there are no dangerous commands, links or personal data. Model Armor then screens the reply.
 

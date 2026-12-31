@@ -113,3 +113,12 @@ resource "google_service_account_iam_member" "github" {
   role               = "roles/iam.workloadIdentityUser"
   member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.environment/${each.key}"
 }
+
+# Vertex AI's own agents pull the image for pipeline steps and for the endpoint.
+resource "google_artifact_registry_repository_iam_member" "vertex_agents_pull" {
+  for_each   = toset(["gcp-sa-aiplatform", "gcp-sa-aiplatform-cc"])
+  repository = google_artifact_registry_repository.images.name
+  location   = var.region
+  role       = "roles/artifactregistry.reader"
+  member     = "serviceAccount:service-${data.google_project.this.number}@${each.value}.iam.gserviceaccount.com"
+}

@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 import os
 
 from incident_triage.cli import load_env
-from incident_triage.gcp import Vertex
+from incident_triage.gcp import ApiError, Vertex
 from incident_triage.ml.register import MODEL_ID
 
 
@@ -44,7 +44,13 @@ def main():
     vertex = Vertex(os.environ["GCP_PROJECT"], os.environ["GCP_REGION"])
     if args.command == "approve":
         return approve(vertex, args.version, args.by, args.reason)
-    for model in vertex.get(f"{vertex.parent}/models/{MODEL_ID}:listVersions").get("models", []):
+    try:
+        models = vertex.get(f"{vertex.parent}/models/{MODEL_ID}:listVersions").get("models", [])
+    except ApiError as error:
+        if error.status != 404:
+            raise
+        return print("No model has been registered yet.")
+    for model in models:
         print(f"v{model['versionId']}  release={model.get('labels', {}).get('release')}  "
               f"aliases={','.join(model.get('versionAliases', []))}\n    {model.get('versionDescription')}")
 

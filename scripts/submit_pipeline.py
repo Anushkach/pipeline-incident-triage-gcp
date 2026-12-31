@@ -45,6 +45,8 @@ def main():
                 print(f"  {task['taskName']:<32} {task['state']}", flush=True)
     states = {t["taskName"]: t["state"] for t in job.get("jobDetail", {}).get("taskDetails", [])}
     print(f"Pipeline state: {job['state']}")
+    if "error" in job:
+        print(f"Pipeline message: {job['error'].get('message')}")
     registered = states.get("register-candidate") == "SUCCEEDED"
     rejected = states.get("reject-candidate") == "FAILED" and not registered
     print("Outcome: " + ("candidate registered, pending approval" if registered
