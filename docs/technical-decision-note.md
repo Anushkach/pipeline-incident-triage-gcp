@@ -17,7 +17,7 @@ The test uses message templates never seen in training. My first model scored 0.
 
 **Approval.** A passing model is registered as a `candidate`. A person reviews its metrics and adds the alias `approved-vN`. The deployment workflow refuses any version without it, has no permission to add it, and also waits for a reviewer in GitHub.
 
-**Foundation model safety.** There are checks on both sides of the Gemini call.
+**Foundation model.** Gemini 3.5 Flash (`gemini-3.5-flash`) on Vertex AI writes the note. A Flash model suits a short, structured note. It runs in the `global` location, which is acceptable for synthetic data, but real data with residency rules would need a regional model. There are checks on both sides of the call.
 
 - *Before the call:* local rules and Sensitive Data Protection remove personal data and secrets, and the result is scanned again. Model Armor screens the text for prompt injection.
 - *After the call:* our code checks the format, that evidence is quoted word for word, that numbers appear in the log, and that there are no dangerous commands, links or personal data. Model Armor then screens the reply.

@@ -3,7 +3,7 @@
 When a data pipeline fails, this prototype sends the incident to the right team and writes a safe handover note. The users are the on-call engineers of a data platform team at a clothing manufacturer. It was built for the Applied AI Deployment assessment (MSc in Data Science and AI, University of Moratuwa).
 
 - **ML model:** a text classifier on a Vertex AI endpoint predicts one of five incident categories and its team.
-- **Foundation model:** Gemini on Vertex AI writes the handover note from redacted text.
+- **Foundation model:** Gemini 3.5 Flash (`gemini-3.5-flash`) on Vertex AI writes the handover note from redacted text.
 - **Data:** fully synthetic. All names, emails, phone numbers and employee IDs are invented.
 
 ![Architecture](docs/architecture.png)
@@ -111,3 +111,5 @@ The starting ideas came from the workshop repositories by Ravindu Nirmal Fernand
 - a structured reply from the foundation model, checked against a fixed format and retried once.
 
 The AWS code was not copied. The use case, data, Vertex AI pipeline, Terraform, release checks, redaction, Model Armor screening, evidence checks, fallbacks and tests were written for this project. Claude Code, an AI coding assistant, was used to write them.
+
+The demo video replays the recorded output of real commands. Its narration is a synthetic voice made with Qwen3-TTS 1.7B CustomVoice, which is not part of the system.
