@@ -8,7 +8,7 @@ All results are from 31 December 2026. Text files are unedited command output. T
 | Evaluation gate | [Scores of the registered model](gate-passed.json) |
 | Failure test | [Local test](local-gate-failure.txt), [cloud run with corrupted labels](https://github.com/Anushkach/pipeline-incident-triage-gcp/actions/runs/52933397672) and [its scores](gate-rejected.json) |
 | Registry, versions, approval | [Registry list](registry.txt): version 1 approved, version 2 waiting. [Deployment of unapproved version 2 refused](unapproved-version-refused.txt) |
-| Separate deployment workflow | [Deployment run](https://github.com/Anushkach/pipeline-incident-triage-gcp/actions/runs/52939817977), approved by a person in GitHub |
+| Separate deployment workflow | [Deployment run](https://github.com/Anushkach/pipeline-incident-triage-gcp/actions/runs/52939817977), approved by a person in GitHub: [review](approval-1-review.png), [approved](approval-2-approved.png) |
 | Authenticated inference and verification | [Live endpoint check](live-endpoint-check.txt): correct version, 5 of 5 known incidents, HTTP 401 without credentials |
 | Rollback | [Procedure](../../README.md#rollback) and the restore tests in [`test_release.py`](../../tests/test_release.py) |
 | Gemini integration and output validation | [Permission incident](triage/1-permission.txt), [schema incident](triage/2-schema.txt), [malformed reply](triage/fault-invalid-reply.txt) |

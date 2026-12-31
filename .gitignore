@@ -13,3 +13,4 @@ build/
 *.tfplan
 *credentials*.json
 gha-creds-*.json
+screenshots/
