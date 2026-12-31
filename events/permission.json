@@ -1,0 +1,5 @@
+{
+  "incident_id": "INC-1001",
+  "reported_by": "Nimali Perera",
+  "message": "sewing_output_hourly failed at 06:10. Access Denied: the service account has no permission to read table fct_line_output. Reported by Nimali Perera (EMP-20417), nimali.perera@example.com, +94 77 123 4567. Her colleague Kasun Fernando saw the same error from 10.20.30.40. The morning line report is blocked."
+}

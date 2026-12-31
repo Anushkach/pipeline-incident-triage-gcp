@@ -1,0 +1,5 @@
+*
+!src
+!data/incidents.csv
+!config
+!requirements-ml.txt

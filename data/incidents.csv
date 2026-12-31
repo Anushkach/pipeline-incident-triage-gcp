@@ -1,0 +1,881 @@
+template_id,text,label
+schema_change-00,sewing_output_hourly failed: column style_code not found in source table stg_shipments.,schema_change
+schema_change-00,dye_lot_import failed: column style_code not found in source table stg_purchase_orders. Please check before the 08:00 planning meeting.,schema_change
+schema_change-00,dye_lot_import failed: column order_qty not found in source table fct_line_output. Retry 2 of 3 failed.,schema_change
+schema_change-00,shipment_tracker failed: column order_qty not found in source table dim_plant.,schema_change
+schema_change-01,"Load job for dim_style rejected, field order_qty changed type from INTEGER to STRING. Retry 2 of 3 failed.",schema_change
+schema_change-01,"Load job for stg_shipments rejected, field order_qty changed type from INTEGER to STRING.",schema_change
+schema_change-01,"Load job for dim_style rejected, field lot_number changed type from INTEGER to STRING. Run is marked failed in Airflow.",schema_change
+schema_change-01,"Load job for fct_line_output rejected, field order_qty changed type from INTEGER to STRING.",schema_change
+schema_change-02,order_sync aborted because the incoming file has 75 columns but the target expects fewer. Run is marked failed in Airflow.,schema_change
+schema_change-02,order_sync aborted because the incoming file has 29 columns but the target expects fewer.,schema_change
+schema_change-02,sewing_output_hourly aborted because the incoming file has 27 columns but the target expects fewer. The production dashboard is affected.,schema_change
+schema_change-02,dye_lot_import aborted because the incoming file has 68 columns but the target expects fewer.,schema_change
+schema_change-03,Unrecognized name lot_number while running the fct_line_output transformation. Please check before the 08:00 planning meeting.,schema_change
+schema_change-03,Unrecognized name lot_number while running the fct_defects transformation.,schema_change
+schema_change-03,Unrecognized name defect_count while running the stg_purchase_orders transformation. This also happened last week.,schema_change
+schema_change-03,Unrecognized name ship_date while running the stg_attendance transformation. Retry 2 of 3 failed.,schema_change
+schema_change-04,Avro reader schema is incompatible with writer schema for topic machine-events. This also happened last week.,schema_change
+schema_change-04,Avro reader schema is incompatible with writer schema for topic order-updates.,schema_change
+schema_change-04,Avro reader schema is incompatible with writer schema for topic order-updates. This also happened last week.,schema_change
+schema_change-04,Avro reader schema is incompatible with writer schema for topic machine-events. Morning report is blocked.,schema_change
+schema_change-05,Source team renamed line_no in stg_attendance and the merge step no longer compiles. Please check before the 08:00 planning meeting.,schema_change
+schema_change-05,Source team renamed defect_count in fct_defects and the merge step no longer compiles. This also happened last week.,schema_change
+schema_change-05,Source team renamed style_code in fct_fabric_usage and the merge step no longer compiles.,schema_change
+schema_change-05,Source team renamed style_code in stg_shipments and the merge step no longer compiles. This also happened last week.,schema_change
+schema_change-06,Provided schema does not match table stg_attendance. Field order_qty is missing in new schema. Please check before the 08:00 planning meeting.,schema_change
+schema_change-06,Provided schema does not match table fct_fabric_usage. Field shift_id is missing in new schema.,schema_change
+schema_change-06,Provided schema does not match table fct_line_output. Field style_code is missing in new schema.,schema_change
+schema_change-06,Provided schema does not match table stg_attendance. Field shift_id is missing in new schema. This also happened last week.,schema_change
+schema_change-07,dbt model fct_line_output broke after a new nested field was added upstream. This also happened last week.,schema_change
+schema_change-07,dbt model fct_defects broke after a new nested field was added upstream. This also happened last week.,schema_change
+schema_change-07,dbt model fct_defects broke after a new nested field was added upstream. This also happened last week.,schema_change
+schema_change-07,dbt model stg_shipments broke after a new nested field was added upstream.,schema_change
+schema_change-08,Cannot parse message on gateway-telemetry: unknown field ship_date. Retry 2 of 3 failed.,schema_change
+schema_change-08,Cannot parse message on order-updates: unknown field lot_number.,schema_change
+schema_change-08,Cannot parse message on order-updates: unknown field defect_count. Run is marked failed in Airflow.,schema_change
+schema_change-08,Cannot parse message on order-updates: unknown field style_code. The production dashboard is affected.,schema_change
+schema_change-09,Contract check failed for dim_style: mode of order_qty moved from NULLABLE to REQUIRED. Run is marked failed in Airflow.,schema_change
+schema_change-09,Contract check failed for stg_purchase_orders: mode of order_qty moved from NULLABLE to REQUIRED. Please check before the 08:00 planning meeting.,schema_change
+schema_change-09,Contract check failed for dim_plant: mode of lot_number moved from NULLABLE to REQUIRED. This also happened last week.,schema_change
+schema_change-09,Contract check failed for dim_style: mode of lot_number moved from NULLABLE to REQUIRED.,schema_change
+schema_change-10,"fabric_inventory_daily error, header row of the CSV export has a different column order today. Retry 2 of 3 failed.",schema_change
+schema_change-10,"sewing_output_hourly error, header row of the CSV export has a different column order today. The production dashboard is affected.",schema_change
+schema_change-10,"shipment_tracker error, header row of the CSV export has a different column order today.",schema_change
+schema_change-10,"dye_lot_import error, header row of the CSV export has a different column order today. Run is marked failed in Airflow.",schema_change
+schema_change-11,Protobuf decode error on quality-scans after producer released a new message definition.,schema_change
+schema_change-11,Protobuf decode error on machine-events after producer released a new message definition.,schema_change
+schema_change-11,Protobuf decode error on quality-scans after producer released a new message definition. Morning report is blocked.,schema_change
+schema_change-11,Protobuf decode error on quality-scans after producer released a new message definition. Retry 2 of 3 failed.,schema_change
+schema_change-12,View fct_line_output is invalid because it references a dropped column shift_id. Run is marked failed in Airflow.,schema_change
+schema_change-12,View stg_attendance is invalid because it references a dropped column shift_id.,schema_change
+schema_change-12,View stg_attendance is invalid because it references a dropped column style_code. Retry 2 of 3 failed.,schema_change
+schema_change-12,View stg_purchase_orders is invalid because it references a dropped column defect_count. Retry 2 of 3 failed.,schema_change
+schema_change-13,"Struct type mismatch when writing fct_defects, expected defect_count as TIMESTAMP and got DATE. Retry 2 of 3 failed.",schema_change
+schema_change-13,"Struct type mismatch when writing fct_fabric_usage, expected lot_number as TIMESTAMP and got DATE.",schema_change
+schema_change-13,"Struct type mismatch when writing fct_line_output, expected style_code as TIMESTAMP and got DATE. Run is marked failed in Airflow.",schema_change
+schema_change-13,"Struct type mismatch when writing stg_purchase_orders, expected ship_date as TIMESTAMP and got DATE. Morning report is blocked.",schema_change
+schema_change-14,"Data type of defect_count was altered in the ERP extract, casting fails in shipment_tracker. Morning report is blocked.",schema_change
+schema_change-14,"Data type of ship_date was altered in the ERP extract, casting fails in cutting_plan_load. This also happened last week.",schema_change
+schema_change-14,"Data type of order_qty was altered in the ERP extract, casting fails in sewing_output_hourly. Please check before the 08:00 planning meeting.",schema_change
+schema_change-14,"Data type of lot_number was altered in the ERP extract, casting fails in shipment_tracker. Retry 2 of 3 failed.",schema_change
+schema_change-15,Partition column definition of fct_fabric_usage was modified so append is refused. Retry 2 of 3 failed.,schema_change
+schema_change-15,Partition column definition of stg_shipments was modified so append is refused. Run is marked failed in Airflow.,schema_change
+schema_change-15,Partition column definition of dim_plant was modified so append is refused. The production dashboard is affected.,schema_change
+schema_change-15,Partition column definition of fct_line_output was modified so append is refused. This also happened last week.,schema_change
+schema_change-16,"JSON payload structure changed, key lot_number is now an array. Please check before the 08:00 planning meeting.",schema_change
+schema_change-16,"JSON payload structure changed, key defect_count is now an array. Run is marked failed in Airflow.",schema_change
+schema_change-16,"JSON payload structure changed, key lot_number is now an array.",schema_change
+schema_change-16,"JSON payload structure changed, key order_qty is now an array.",schema_change
+schema_change-17,sewing_output_hourly stopped: additional columns detected in fct_defects and schema evolution is disabled. The production dashboard is affected.,schema_change
+schema_change-17,quality_inspection_etl stopped: additional columns detected in stg_attendance and schema evolution is disabled. Please check before the 08:00 planning meeting.,schema_change
+schema_change-17,sewing_output_hourly stopped: additional columns detected in fct_defects and schema evolution is disabled. Retry 2 of 3 failed.,schema_change
+schema_change-17,payroll_hours_feed stopped: additional columns detected in dim_plant and schema evolution is disabled. Run is marked failed in Airflow.,schema_change
+schema_change-18,Table dim_style was recreated with a new layout and the insert statement has wrong arity.,schema_change
+schema_change-18,Table stg_attendance was recreated with a new layout and the insert statement has wrong arity. Please check before the 08:00 planning meeting.,schema_change
+schema_change-18,Table fct_defects was recreated with a new layout and the insert statement has wrong arity.,schema_change
+schema_change-18,Table fct_fabric_usage was recreated with a new layout and the insert statement has wrong arity. Retry 2 of 3 failed.,schema_change
+schema_change-19,Registry rejected version 14 of the quality-scans schema as not backward compatible.,schema_change
+schema_change-19,Registry rejected version 86 of the machine-events schema as not backward compatible. Morning report is blocked.,schema_change
+schema_change-19,Registry rejected version 7 of the order-updates schema as not backward compatible. Please check before the 08:00 planning meeting.,schema_change
+schema_change-19,Registry rejected version 10 of the gateway-telemetry schema as not backward compatible. Run is marked failed in Airflow.,schema_change
+data_quality-00,sewing_output_hourly quality check failed: 18 null values in ship_date. The production dashboard is affected.,data_quality
+data_quality-00,sewing_output_hourly quality check failed: 17 null values in style_code.,data_quality
+data_quality-00,payroll_hours_feed quality check failed: 92 null values in line_no. Morning report is blocked.,data_quality
+data_quality-00,order_sync quality check failed: 42 null values in style_code. Retry 2 of 3 failed.,data_quality
+data_quality-01,"Duplicate primary keys found in fct_line_output, 71 rows affected. The production dashboard is affected.",data_quality
+data_quality-01,"Duplicate primary keys found in stg_attendance, 47 rows affected. This also happened last week.",data_quality
+data_quality-01,"Duplicate primary keys found in dim_plant, 74 rows affected. Retry 2 of 3 failed.",data_quality
+data_quality-01,"Duplicate primary keys found in stg_shipments, 82 rows affected. Morning report is blocked.",data_quality
+data_quality-02,Row count of stg_purchase_orders dropped by 68 percent compared with yesterday.,data_quality
+data_quality-02,Row count of stg_shipments dropped by 11 percent compared with yesterday. Run is marked failed in Airflow.,data_quality
+data_quality-02,Row count of dim_plant dropped by 95 percent compared with yesterday. Run is marked failed in Airflow.,data_quality
+data_quality-02,Row count of fct_fabric_usage dropped by 38 percent compared with yesterday. Retry 2 of 3 failed.,data_quality
+data_quality-03,Negative quantities detected in style_code for 94 records. The production dashboard is affected.,data_quality
+data_quality-03,Negative quantities detected in style_code for 35 records. Morning report is blocked.,data_quality
+data_quality-03,Negative quantities detected in defect_count for 8 records.,data_quality
+data_quality-03,Negative quantities detected in shift_id for 21 records. Run is marked failed in Airflow.,data_quality
+data_quality-04,Assertion failed on stg_purchase_orders: lot_number has values outside the accepted range. Run is marked failed in Airflow.,data_quality
+data_quality-04,Assertion failed on fct_defects: lot_number has values outside the accepted range. Retry 2 of 3 failed.,data_quality
+data_quality-04,Assertion failed on stg_purchase_orders: defect_count has values outside the accepted range. Retry 2 of 3 failed.,data_quality
+data_quality-04,Assertion failed on fct_fabric_usage: order_qty has values outside the accepted range. Morning report is blocked.,data_quality
+data_quality-05,Freshness is fine but totals in dim_style do not reconcile with the finance ledger. This also happened last week.,data_quality
+data_quality-05,Freshness is fine but totals in dim_style do not reconcile with the finance ledger.,data_quality
+data_quality-05,Freshness is fine but totals in dim_style do not reconcile with the finance ledger. The production dashboard is affected.,data_quality
+data_quality-05,Freshness is fine but totals in stg_shipments do not reconcile with the finance ledger.,data_quality
+data_quality-06,27 orphan records in stg_attendance have no matching style code. Please check before the 08:00 planning meeting.,data_quality
+data_quality-06,26 orphan records in fct_line_output have no matching style code. This also happened last week.,data_quality
+data_quality-06,45 orphan records in fct_defects have no matching style code. Morning report is blocked.,data_quality
+data_quality-06,33 orphan records in stg_shipments have no matching style code. This also happened last week.,data_quality
+data_quality-07,Unexpected values in order_qty: found UNKNOWN and N/A. The production dashboard is affected.,data_quality
+data_quality-07,Unexpected values in line_no: found UNKNOWN and N/A. This also happened last week.,data_quality
+data_quality-07,Unexpected values in defect_count: found UNKNOWN and N/A. Run is marked failed in Airflow.,data_quality
+data_quality-07,Unexpected values in defect_count: found UNKNOWN and N/A. This also happened last week.,data_quality
+data_quality-08,Uniqueness test on lot_number failed with 46 repeated entries. Run is marked failed in Airflow.,data_quality
+data_quality-08,Uniqueness test on defect_count failed with 76 repeated entries. Please check before the 08:00 planning meeting.,data_quality
+data_quality-08,Uniqueness test on ship_date failed with 87 repeated entries. The production dashboard is affected.,data_quality
+data_quality-08,Uniqueness test on shift_id failed with 94 repeated entries. Run is marked failed in Airflow.,data_quality
+data_quality-09,"Anomaly detected, average of ship_date is 43 times higher than the weekly mean. Please check before the 08:00 planning meeting.",data_quality
+data_quality-09,"Anomaly detected, average of lot_number is 58 times higher than the weekly mean. Please check before the 08:00 planning meeting.",data_quality
+data_quality-09,"Anomaly detected, average of style_code is 94 times higher than the weekly mean. This also happened last week.",data_quality
+data_quality-09,"Anomaly detected, average of ship_date is 60 times higher than the weekly mean.",data_quality
+data_quality-10,"Defect rate above 100 percent reported in stg_shipments, figures are clearly wrong. Retry 2 of 3 failed.",data_quality
+data_quality-10,"Defect rate above 100 percent reported in fct_defects, figures are clearly wrong.",data_quality
+data_quality-10,"Defect rate above 100 percent reported in fct_line_output, figures are clearly wrong. Retry 2 of 3 failed.",data_quality
+data_quality-10,"Defect rate above 100 percent reported in dim_plant, figures are clearly wrong. Please check before the 08:00 planning meeting.",data_quality
+data_quality-11,Referential integrity test failed between stg_shipments and the plant master. The production dashboard is affected.,data_quality
+data_quality-11,Referential integrity test failed between fct_line_output and the plant master.,data_quality
+data_quality-11,Referential integrity test failed between dim_style and the plant master. This also happened last week.,data_quality
+data_quality-11,Referential integrity test failed between fct_line_output and the plant master.,data_quality
+data_quality-12,payroll_hours_feed loaded blank strings into shift_id for 66 rows. Retry 2 of 3 failed.,data_quality
+data_quality-12,fabric_inventory_daily loaded blank strings into style_code for 17 rows. The production dashboard is affected.,data_quality
+data_quality-12,sewing_output_hourly loaded blank strings into shift_id for 29 rows. Run is marked failed in Airflow.,data_quality
+data_quality-12,order_sync loaded blank strings into ship_date for 70 rows. Run is marked failed in Airflow.,data_quality
+data_quality-13,Dates in the future found in ship_date of stg_shipments.,data_quality
+data_quality-13,Dates in the future found in shift_id of fct_line_output. This also happened last week.,data_quality
+data_quality-13,Dates in the future found in style_code of fct_fabric_usage. Please check before the 08:00 planning meeting.,data_quality
+data_quality-13,Dates in the future found in lot_number of stg_shipments.,data_quality
+data_quality-14,Dashboard shows doubled output because fct_fabric_usage contains repeated batches. Retry 2 of 3 failed.,data_quality
+data_quality-14,Dashboard shows doubled output because fct_fabric_usage contains repeated batches.,data_quality
+data_quality-14,Dashboard shows doubled output because dim_style contains repeated batches.,data_quality
+data_quality-14,Dashboard shows doubled output because dim_style contains repeated batches. Morning report is blocked.,data_quality
+data_quality-15,Validation rule for ship_date broken: 77 entries have invalid format. This also happened last week.,data_quality
+data_quality-15,Validation rule for lot_number broken: 53 entries have invalid format. Run is marked failed in Airflow.,data_quality
+data_quality-15,Validation rule for lot_number broken: 37 entries have invalid format. Run is marked failed in Airflow.,data_quality
+data_quality-15,Validation rule for order_qty broken: 68 entries have invalid format.,data_quality
+data_quality-16,Outliers in order_qty exceed threshold in the fct_defects expectation suite. Please check before the 08:00 planning meeting.,data_quality
+data_quality-16,Outliers in order_qty exceed threshold in the fct_defects expectation suite.,data_quality
+data_quality-16,Outliers in ship_date exceed threshold in the stg_purchase_orders expectation suite. This also happened last week.,data_quality
+data_quality-16,Outliers in defect_count exceed threshold in the stg_attendance expectation suite. The production dashboard is affected.,data_quality
+data_quality-17,"Currency codes are mixed within order_qty, sums in fct_line_output are inaccurate.",data_quality
+data_quality-17,"Currency codes are mixed within lot_number, sums in fct_defects are inaccurate. Retry 2 of 3 failed.",data_quality
+data_quality-17,"Currency codes are mixed within style_code, sums in stg_attendance are inaccurate.",data_quality
+data_quality-17,"Currency codes are mixed within order_qty, sums in fct_line_output are inaccurate. Please check before the 08:00 planning meeting.",data_quality
+data_quality-18,90 percent of ship_date is empty after the order_sync run. Retry 2 of 3 failed.,data_quality
+data_quality-18,70 percent of line_no is empty after the shipment_tracker run.,data_quality
+data_quality-18,88 percent of defect_count is empty after the shipment_tracker run. The production dashboard is affected.,data_quality
+data_quality-18,64 percent of order_qty is empty after the fabric_inventory_daily run. This also happened last week.,data_quality
+data_quality-19,"Checksum of stg_attendance differs from the source, some records look corrupted. The production dashboard is affected.",data_quality
+data_quality-19,"Checksum of stg_shipments differs from the source, some records look corrupted.",data_quality
+data_quality-19,"Checksum of dim_style differs from the source, some records look corrupted. The production dashboard is affected.",data_quality
+data_quality-19,"Checksum of stg_shipments differs from the source, some records look corrupted. Run is marked failed in Airflow.",data_quality
+access_permission-00,cutting_plan_load failed with 403: service account lacks bigquery.tables.getData on fct_defects. This also happened last week.,access_permission
+access_permission-00,quality_inspection_etl failed with 403: service account lacks bigquery.tables.getData on stg_attendance. Please check before the 08:00 planning meeting.,access_permission
+access_permission-00,cutting_plan_load failed with 403: service account lacks bigquery.tables.getData on fct_defects. Run is marked failed in Airflow.,access_permission
+access_permission-00,fabric_inventory_daily failed with 403: service account lacks bigquery.tables.getData on dim_plant.,access_permission
+access_permission-01,Permission denied while reading gs bucket for fabric_inventory_daily. Morning report is blocked.,access_permission
+access_permission-01,Permission denied while reading gs bucket for order_sync. Please check before the 08:00 planning meeting.,access_permission
+access_permission-01,Permission denied while reading gs bucket for cutting_plan_load. This also happened last week.,access_permission
+access_permission-01,Permission denied while reading gs bucket for payroll_hours_feed. Retry 2 of 3 failed.,access_permission
+access_permission-02,Access Denied: user does not have permission to query table stg_shipments. Morning report is blocked.,access_permission
+access_permission-02,Access Denied: user does not have permission to query table fct_line_output. The production dashboard is affected.,access_permission
+access_permission-02,Access Denied: user does not have permission to query table dim_style. Retry 2 of 3 failed.,access_permission
+access_permission-02,Access Denied: user does not have permission to query table fct_defects.,access_permission
+access_permission-03,Service account key used by dye_lot_import has expired. Please check before the 08:00 planning meeting.,access_permission
+access_permission-03,Service account key used by shipment_tracker has expired. The production dashboard is affected.,access_permission
+access_permission-03,Service account key used by fabric_inventory_daily has expired. Morning report is blocked.,access_permission
+access_permission-03,Service account key used by order_sync has expired. Morning report is blocked.,access_permission
+access_permission-04,"401 Unauthorized returned by the ERP API, token rejected. The production dashboard is affected.",access_permission
+access_permission-04,"401 Unauthorized returned by the ERP API, token rejected. Retry 2 of 3 failed.",access_permission
+access_permission-04,"401 Unauthorized returned by the ERP API, token rejected. Retry 2 of 3 failed.",access_permission
+access_permission-04,"401 Unauthorized returned by the ERP API, token rejected.",access_permission
+access_permission-05,Role was revoked for the fabric_inventory_daily identity after the quarterly access review. Please check before the 08:00 planning meeting.,access_permission
+access_permission-05,Role was revoked for the shipment_tracker identity after the quarterly access review. Please check before the 08:00 planning meeting.,access_permission
+access_permission-05,Role was revoked for the cutting_plan_load identity after the quarterly access review. This also happened last week.,access_permission
+access_permission-05,Role was revoked for the dye_lot_import identity after the quarterly access review. Retry 2 of 3 failed.,access_permission
+access_permission-06,Caller does not have storage.objects.create on the landing bucket. Please check before the 08:00 planning meeting.,access_permission
+access_permission-06,Caller does not have storage.objects.create on the landing bucket. This also happened last week.,access_permission
+access_permission-06,Caller does not have storage.objects.create on the landing bucket. Retry 2 of 3 failed.,access_permission
+access_permission-06,Caller does not have storage.objects.create on the landing bucket. Run is marked failed in Airflow.,access_permission
+access_permission-07,Secret Manager refused to return the password for payroll_hours_feed. This also happened last week.,access_permission
+access_permission-07,Secret Manager refused to return the password for payroll_hours_feed. The production dashboard is affected.,access_permission
+access_permission-07,Secret Manager refused to return the password for sewing_output_hourly. Run is marked failed in Airflow.,access_permission
+access_permission-07,Secret Manager refused to return the password for order_sync. This also happened last week.,access_permission
+access_permission-08,VPC service perimeter blocks sewing_output_hourly from calling the warehouse. Please check before the 08:00 planning meeting.,access_permission
+access_permission-08,VPC service perimeter blocks shipment_tracker from calling the warehouse. Retry 2 of 3 failed.,access_permission
+access_permission-08,VPC service perimeter blocks dye_lot_import from calling the warehouse. This also happened last week.,access_permission
+access_permission-08,VPC service perimeter blocks order_sync from calling the warehouse.,access_permission
+access_permission-09,Analysts report they are not authorized to open stg_shipments since this morning. Run is marked failed in Airflow.,access_permission
+access_permission-09,Analysts report they are not authorized to open stg_purchase_orders since this morning. Morning report is blocked.,access_permission
+access_permission-09,Analysts report they are not authorized to open fct_line_output since this morning. Run is marked failed in Airflow.,access_permission
+access_permission-09,Analysts report they are not authorized to open fct_line_output since this morning. Please check before the 08:00 planning meeting.,access_permission
+access_permission-10,Row level policy on stg_shipments hides all records from the order_sync account. Retry 2 of 3 failed.,access_permission
+access_permission-10,Row level policy on dim_style hides all records from the order_sync account.,access_permission
+access_permission-10,Row level policy on dim_style hides all records from the shipment_tracker account.,access_permission
+access_permission-10,Row level policy on stg_purchase_orders hides all records from the dye_lot_import account. Please check before the 08:00 planning meeting.,access_permission
+access_permission-11,"Authentication to the SFTP server failed, invalid credentials.",access_permission
+access_permission-11,"Authentication to the SFTP server failed, invalid credentials. The production dashboard is affected.",access_permission
+access_permission-11,"Authentication to the SFTP server failed, invalid credentials. Retry 2 of 3 failed.",access_permission
+access_permission-11,"Authentication to the SFTP server failed, invalid credentials. This also happened last week.",access_permission
+access_permission-12,Pub/Sub subscriber on order-updates is missing the required IAM binding. Retry 2 of 3 failed.,access_permission
+access_permission-12,Pub/Sub subscriber on machine-events is missing the required IAM binding. Morning report is blocked.,access_permission
+access_permission-12,Pub/Sub subscriber on order-updates is missing the required IAM binding. Retry 2 of 3 failed.,access_permission
+access_permission-12,Pub/Sub subscriber on gateway-telemetry is missing the required IAM binding. Please check before the 08:00 planning meeting.,access_permission
+access_permission-13,Login to the warehouse rejected because the account is disabled. The production dashboard is affected.,access_permission
+access_permission-13,Login to the warehouse rejected because the account is disabled. Run is marked failed in Airflow.,access_permission
+access_permission-13,Login to the warehouse rejected because the account is disabled. The production dashboard is affected.,access_permission
+access_permission-13,Login to the warehouse rejected because the account is disabled. Please check before the 08:00 planning meeting.,access_permission
+access_permission-14,OAuth consent was withdrawn so dye_lot_import can no longer obtain a token. Morning report is blocked.,access_permission
+access_permission-14,OAuth consent was withdrawn so quality_inspection_etl can no longer obtain a token. Retry 2 of 3 failed.,access_permission
+access_permission-14,OAuth consent was withdrawn so dye_lot_import can no longer obtain a token.,access_permission
+access_permission-14,OAuth consent was withdrawn so dye_lot_import can no longer obtain a token. This also happened last week.,access_permission
+access_permission-15,KMS key access denied when decrypting stg_shipments. The production dashboard is affected.,access_permission
+access_permission-15,KMS key access denied when decrypting dim_style. The production dashboard is affected.,access_permission
+access_permission-15,KMS key access denied when decrypting stg_purchase_orders. Run is marked failed in Airflow.,access_permission
+access_permission-15,KMS key access denied when decrypting dim_plant.,access_permission
+access_permission-16,"order_sync cannot impersonate the loader identity, actAs is forbidden. Please check before the 08:00 planning meeting.",access_permission
+access_permission-16,"shipment_tracker cannot impersonate the loader identity, actAs is forbidden. The production dashboard is affected.",access_permission
+access_permission-16,"sewing_output_hourly cannot impersonate the loader identity, actAs is forbidden.",access_permission
+access_permission-16,"payroll_hours_feed cannot impersonate the loader identity, actAs is forbidden. Run is marked failed in Airflow.",access_permission
+access_permission-17,Column lot_number is protected by a policy tag and the job has no reader grant.,access_permission
+access_permission-17,Column defect_count is protected by a policy tag and the job has no reader grant. This also happened last week.,access_permission
+access_permission-17,Column ship_date is protected by a policy tag and the job has no reader grant. Run is marked failed in Airflow.,access_permission
+access_permission-17,Column line_no is protected by a policy tag and the job has no reader grant. This also happened last week.,access_permission
+access_permission-18,SSL client certificate for dye_lot_import is no longer trusted and access is refused. Retry 2 of 3 failed.,access_permission
+access_permission-18,SSL client certificate for dye_lot_import is no longer trusted and access is refused. Retry 2 of 3 failed.,access_permission
+access_permission-18,SSL client certificate for dye_lot_import is no longer trusted and access is refused. Morning report is blocked.,access_permission
+access_permission-18,SSL client certificate for shipment_tracker is no longer trusted and access is refused. Retry 2 of 3 failed.,access_permission
+access_permission-19,Firewall rule plus missing privilege stops quality_inspection_etl from logging in to the database. Please check before the 08:00 planning meeting.,access_permission
+access_permission-19,Firewall rule plus missing privilege stops shipment_tracker from logging in to the database.,access_permission
+access_permission-19,Firewall rule plus missing privilege stops dye_lot_import from logging in to the database. Run is marked failed in Airflow.,access_permission
+access_permission-19,Firewall rule plus missing privilege stops cutting_plan_load from logging in to the database. The production dashboard is affected.,access_permission
+resource_limit-00,fabric_inventory_daily killed: container exceeded memory limit of 37 GB. Morning report is blocked.,resource_limit
+resource_limit-00,shipment_tracker killed: container exceeded memory limit of 20 GB.,resource_limit
+resource_limit-00,dye_lot_import killed: container exceeded memory limit of 70 GB. Run is marked failed in Airflow.,resource_limit
+resource_limit-00,sewing_output_hourly killed: container exceeded memory limit of 22 GB. Retry 2 of 3 failed.,resource_limit
+resource_limit-01,Quota exceeded: too many concurrent queries in the project. Run is marked failed in Airflow.,resource_limit
+resource_limit-01,Quota exceeded: too many concurrent queries in the project. Retry 2 of 3 failed.,resource_limit
+resource_limit-01,Quota exceeded: too many concurrent queries in the project. Morning report is blocked.,resource_limit
+resource_limit-01,Quota exceeded: too many concurrent queries in the project. The production dashboard is affected.,resource_limit
+resource_limit-02,Resources exceeded during query execution on dim_plant.,resource_limit
+resource_limit-02,Resources exceeded during query execution on dim_plant. The production dashboard is affected.,resource_limit
+resource_limit-02,Resources exceeded during query execution on stg_shipments. Morning report is blocked.,resource_limit
+resource_limit-02,Resources exceeded during query execution on stg_attendance. Morning report is blocked.,resource_limit
+resource_limit-03,"Dataflow job for quality-scans cannot scale, CPU quota of 73 reached. This also happened last week.",resource_limit
+resource_limit-03,"Dataflow job for gateway-telemetry cannot scale, CPU quota of 41 reached. Run is marked failed in Airflow.",resource_limit
+resource_limit-03,"Dataflow job for order-updates cannot scale, CPU quota of 53 reached.",resource_limit
+resource_limit-03,"Dataflow job for machine-events cannot scale, CPU quota of 58 reached. Retry 2 of 3 failed.",resource_limit
+resource_limit-04,Java heap space OutOfMemoryError in cutting_plan_load. Run is marked failed in Airflow.,resource_limit
+resource_limit-04,Java heap space OutOfMemoryError in payroll_hours_feed.,resource_limit
+resource_limit-04,Java heap space OutOfMemoryError in quality_inspection_etl.,resource_limit
+resource_limit-04,Java heap space OutOfMemoryError in dye_lot_import.,resource_limit
+resource_limit-05,"Disk full on worker while sorting stg_purchase_orders, no space left on device. Run is marked failed in Airflow.",resource_limit
+resource_limit-05,"Disk full on worker while sorting fct_defects, no space left on device.",resource_limit
+resource_limit-05,"Disk full on worker while sorting stg_purchase_orders, no space left on device. Retry 2 of 3 failed.",resource_limit
+resource_limit-05,"Disk full on worker while sorting stg_attendance, no space left on device. The production dashboard is affected.",resource_limit
+resource_limit-06,Slot capacity is saturated and fabric_inventory_daily queries queue for 15 minutes. Morning report is blocked.,resource_limit
+resource_limit-06,Slot capacity is saturated and order_sync queries queue for 4 minutes. Please check before the 08:00 planning meeting.,resource_limit
+resource_limit-06,Slot capacity is saturated and cutting_plan_load queries queue for 18 minutes. The production dashboard is affected.,resource_limit
+resource_limit-06,Slot capacity is saturated and payroll_hours_feed queries queue for 42 minutes. Run is marked failed in Airflow.,resource_limit
+resource_limit-07,Pod for cutting_plan_load evicted because the node is under memory pressure. The production dashboard is affected.,resource_limit
+resource_limit-07,Pod for quality_inspection_etl evicted because the node is under memory pressure. This also happened last week.,resource_limit
+resource_limit-07,Pod for dye_lot_import evicted because the node is under memory pressure. Please check before the 08:00 planning meeting.,resource_limit
+resource_limit-07,Pod for sewing_output_hourly evicted because the node is under memory pressure.,resource_limit
+resource_limit-08,"Rate limit hit, API returned 429 after 89 calls. The production dashboard is affected.",resource_limit
+resource_limit-08,"Rate limit hit, API returned 429 after 26 calls. Retry 2 of 3 failed.",resource_limit
+resource_limit-08,"Rate limit hit, API returned 429 after 6 calls. Please check before the 08:00 planning meeting.",resource_limit
+resource_limit-08,"Rate limit hit, API returned 429 after 4 calls. Retry 2 of 3 failed.",resource_limit
+resource_limit-09,"sewing_output_hourly timed out after 56 minutes, the join on stg_purchase_orders is too large. Please check before the 08:00 planning meeting.",resource_limit
+resource_limit-09,"shipment_tracker timed out after 29 minutes, the join on fct_line_output is too large. Morning report is blocked.",resource_limit
+resource_limit-09,"cutting_plan_load timed out after 52 minutes, the join on stg_attendance is too large. Please check before the 08:00 planning meeting.",resource_limit
+resource_limit-09,"dye_lot_import timed out after 39 minutes, the join on fct_fabric_usage is too large.",resource_limit
+resource_limit-10,"Executor lost, Spark stage ran out of memory during shuffle. This also happened last week.",resource_limit
+resource_limit-10,"Executor lost, Spark stage ran out of memory during shuffle. Please check before the 08:00 planning meeting.",resource_limit
+resource_limit-10,"Executor lost, Spark stage ran out of memory during shuffle. Run is marked failed in Airflow.",resource_limit
+resource_limit-10,"Executor lost, Spark stage ran out of memory during shuffle. The production dashboard is affected.",resource_limit
+resource_limit-11,Autoscaler reached the maximum of 8 workers and backlog keeps growing.,resource_limit
+resource_limit-11,Autoscaler reached the maximum of 17 workers and backlog keeps growing.,resource_limit
+resource_limit-11,Autoscaler reached the maximum of 4 workers and backlog keeps growing. Run is marked failed in Airflow.,resource_limit
+resource_limit-11,Autoscaler reached the maximum of 86 workers and backlog keeps growing. This also happened last week.,resource_limit
+resource_limit-12,Connection pool exhausted for the fct_line_output database. This also happened last week.,resource_limit
+resource_limit-12,Connection pool exhausted for the dim_style database.,resource_limit
+resource_limit-12,Connection pool exhausted for the stg_purchase_orders database.,resource_limit
+resource_limit-12,Connection pool exhausted for the stg_shipments database. Please check before the 08:00 planning meeting.,resource_limit
+resource_limit-13,Daily load job limit reached for fct_defects. Please check before the 08:00 planning meeting.,resource_limit
+resource_limit-13,Daily load job limit reached for dim_plant. Morning report is blocked.,resource_limit
+resource_limit-13,Daily load job limit reached for stg_shipments. The production dashboard is affected.,resource_limit
+resource_limit-13,Daily load job limit reached for stg_purchase_orders.,resource_limit
+resource_limit-14,Worker OOMKilled with exit code 137 in dye_lot_import. Morning report is blocked.,resource_limit
+resource_limit-14,Worker OOMKilled with exit code 137 in dye_lot_import.,resource_limit
+resource_limit-14,Worker OOMKilled with exit code 137 in order_sync. Retry 2 of 3 failed.,resource_limit
+resource_limit-14,Worker OOMKilled with exit code 137 in sewing_output_hourly. Run is marked failed in Airflow.,resource_limit
+resource_limit-15,Query on fct_defects scanned 27 TB and breached the bytes billed cap. Run is marked failed in Airflow.,resource_limit
+resource_limit-15,Query on dim_style scanned 18 TB and breached the bytes billed cap. The production dashboard is affected.,resource_limit
+resource_limit-15,Query on dim_style scanned 85 TB and breached the bytes billed cap.,resource_limit
+resource_limit-15,Query on fct_defects scanned 47 TB and breached the bytes billed cap. Run is marked failed in Airflow.,resource_limit
+resource_limit-16,Zone has insufficient capacity to start the cluster for shipment_tracker.,resource_limit
+resource_limit-16,Zone has insufficient capacity to start the cluster for sewing_output_hourly. This also happened last week.,resource_limit
+resource_limit-16,Zone has insufficient capacity to start the cluster for payroll_hours_feed.,resource_limit
+resource_limit-16,Zone has insufficient capacity to start the cluster for payroll_hours_feed. Retry 2 of 3 failed.,resource_limit
+resource_limit-17,"Temporary storage usage at 28 percent, shuffle writes are failing. Please check before the 08:00 planning meeting.",resource_limit
+resource_limit-17,"Temporary storage usage at 47 percent, shuffle writes are failing.",resource_limit
+resource_limit-17,"Temporary storage usage at 55 percent, shuffle writes are failing. The production dashboard is affected.",resource_limit
+resource_limit-17,"Temporary storage usage at 4 percent, shuffle writes are failing. The production dashboard is affected.",resource_limit
+resource_limit-18,CPU throttling makes payroll_hours_feed run 94 times longer than normal. Retry 2 of 3 failed.,resource_limit
+resource_limit-18,CPU throttling makes cutting_plan_load run 43 times longer than normal. Retry 2 of 3 failed.,resource_limit
+resource_limit-18,CPU throttling makes order_sync run 8 times longer than normal. The production dashboard is affected.,resource_limit
+resource_limit-18,CPU throttling makes fabric_inventory_daily run 39 times longer than normal. Run is marked failed in Airflow.,resource_limit
+resource_limit-19,Ingestion quota per minute exhausted on quality-scans. Run is marked failed in Airflow.,resource_limit
+resource_limit-19,Ingestion quota per minute exhausted on order-updates. The production dashboard is affected.,resource_limit
+resource_limit-19,Ingestion quota per minute exhausted on gateway-telemetry. The production dashboard is affected.,resource_limit
+resource_limit-19,Ingestion quota per minute exhausted on quality-scans. Morning report is blocked.,resource_limit
+upstream_delay-00,shipment_tracker is waiting: source file for dim_style has not arrived.,upstream_delay
+upstream_delay-00,order_sync is waiting: source file for dim_style has not arrived. The production dashboard is affected.,upstream_delay
+upstream_delay-00,shipment_tracker is waiting: source file for fct_line_output has not arrived.,upstream_delay
+upstream_delay-00,sewing_output_hourly is waiting: source file for stg_shipments has not arrived. Morning report is blocked.,upstream_delay
+upstream_delay-01,ERP nightly export is 62 minutes late. Run is marked failed in Airflow.,upstream_delay
+upstream_delay-01,ERP nightly export is 13 minutes late. Morning report is blocked.,upstream_delay
+upstream_delay-01,ERP nightly export is 27 minutes late. The production dashboard is affected.,upstream_delay
+upstream_delay-01,ERP nightly export is 29 minutes late.,upstream_delay
+upstream_delay-02,Sensor timed out waiting for the partition of fct_line_output. Run is marked failed in Airflow.,upstream_delay
+upstream_delay-02,Sensor timed out waiting for the partition of fct_line_output. Please check before the 08:00 planning meeting.,upstream_delay
+upstream_delay-02,Sensor timed out waiting for the partition of stg_attendance. Morning report is blocked.,upstream_delay
+upstream_delay-02,Sensor timed out waiting for the partition of fct_defects.,upstream_delay
+upstream_delay-03,No new messages on quality-scans for 17 minutes. This also happened last week.,upstream_delay
+upstream_delay-03,No new messages on gateway-telemetry for 80 minutes. The production dashboard is affected.,upstream_delay
+upstream_delay-03,No new messages on machine-events for 44 minutes. This also happened last week.,upstream_delay
+upstream_delay-03,No new messages on machine-events for 43 minutes.,upstream_delay
+upstream_delay-04,Vendor feed for fct_line_output was not delivered before the cut-off.,upstream_delay
+upstream_delay-04,Vendor feed for stg_shipments was not delivered before the cut-off. Morning report is blocked.,upstream_delay
+upstream_delay-04,Vendor feed for dim_style was not delivered before the cut-off. Retry 2 of 3 failed.,upstream_delay
+upstream_delay-04,Vendor feed for dim_plant was not delivered before the cut-off. This also happened last week.,upstream_delay
+upstream_delay-05,Dependency order_sync has not finished so the downstream run is on hold. Run is marked failed in Airflow.,upstream_delay
+upstream_delay-05,Dependency dye_lot_import has not finished so the downstream run is on hold. Morning report is blocked.,upstream_delay
+upstream_delay-05,Dependency order_sync has not finished so the downstream run is on hold.,upstream_delay
+upstream_delay-05,Dependency sewing_output_hourly has not finished so the downstream run is on hold.,upstream_delay
+upstream_delay-06,Plant gateway is offline and shift data has not been received. Please check before the 08:00 planning meeting.,upstream_delay
+upstream_delay-06,Plant gateway is offline and shift data has not been received. Retry 2 of 3 failed.,upstream_delay
+upstream_delay-06,Plant gateway is offline and shift data has not been received.,upstream_delay
+upstream_delay-06,Plant gateway is offline and shift data has not been received.,upstream_delay
+upstream_delay-07,"Yesterday's partition of fct_defects is still empty, extract has not started. Run is marked failed in Airflow.",upstream_delay
+upstream_delay-07,"Yesterday's partition of fct_defects is still empty, extract has not started. Please check before the 08:00 planning meeting.",upstream_delay
+upstream_delay-07,"Yesterday's partition of stg_shipments is still empty, extract has not started. Morning report is blocked.",upstream_delay
+upstream_delay-07,"Yesterday's partition of stg_attendance is still empty, extract has not started. The production dashboard is affected.",upstream_delay
+upstream_delay-08,"fct_line_output is stale, last update was 86 hours ago. Morning report is blocked.",upstream_delay
+upstream_delay-08,"dim_style is stale, last update was 15 hours ago. Morning report is blocked.",upstream_delay
+upstream_delay-08,"fct_fabric_usage is stale, last update was 89 hours ago. Please check before the 08:00 planning meeting.",upstream_delay
+upstream_delay-08,"fct_fabric_usage is stale, last update was 73 hours ago. The production dashboard is affected.",upstream_delay
+upstream_delay-09,SFTP drop folder is empty at the scheduled time for shipment_tracker. Please check before the 08:00 planning meeting.,upstream_delay
+upstream_delay-09,SFTP drop folder is empty at the scheduled time for sewing_output_hourly. Run is marked failed in Airflow.,upstream_delay
+upstream_delay-09,SFTP drop folder is empty at the scheduled time for payroll_hours_feed. Morning report is blocked.,upstream_delay
+upstream_delay-09,SFTP drop folder is empty at the scheduled time for dye_lot_import. Retry 2 of 3 failed.,upstream_delay
+upstream_delay-10,"Upstream maintenance window overran, shipment_tracker start is postponed. This also happened last week.",upstream_delay
+upstream_delay-10,"Upstream maintenance window overran, payroll_hours_feed start is postponed.",upstream_delay
+upstream_delay-10,"Upstream maintenance window overran, payroll_hours_feed start is postponed. The production dashboard is affected.",upstream_delay
+upstream_delay-10,"Upstream maintenance window overran, quality_inspection_etl start is postponed. This also happened last week.",upstream_delay
+upstream_delay-11,"Late arrival of the machine-events batch, SLA missed by 83 minutes. Retry 2 of 3 failed.",upstream_delay
+upstream_delay-11,"Late arrival of the order-updates batch, SLA missed by 52 minutes. Retry 2 of 3 failed.",upstream_delay
+upstream_delay-11,"Late arrival of the gateway-telemetry batch, SLA missed by 57 minutes. Morning report is blocked.",upstream_delay
+upstream_delay-11,"Late arrival of the order-updates batch, SLA missed by 26 minutes. Please check before the 08:00 planning meeting.",upstream_delay
+upstream_delay-12,Source system is still closing the month and the extract is pending.,upstream_delay
+upstream_delay-12,Source system is still closing the month and the extract is pending. This also happened last week.,upstream_delay
+upstream_delay-12,Source system is still closing the month and the extract is pending. Retry 2 of 3 failed.,upstream_delay
+upstream_delay-12,Source system is still closing the month and the extract is pending. The production dashboard is affected.,upstream_delay
+upstream_delay-13,"API of the logistics partner is down, fct_line_output cannot be refreshed yet. This also happened last week.",upstream_delay
+upstream_delay-13,"API of the logistics partner is down, dim_style cannot be refreshed yet. This also happened last week.",upstream_delay
+upstream_delay-13,"API of the logistics partner is down, dim_plant cannot be refreshed yet. Retry 2 of 3 failed.",upstream_delay
+upstream_delay-13,"API of the logistics partner is down, stg_attendance cannot be refreshed yet.",upstream_delay
+upstream_delay-14,The quality_inspection_etl trigger file did not show up. This also happened last week.,upstream_delay
+upstream_delay-14,The fabric_inventory_daily trigger file did not show up. This also happened last week.,upstream_delay
+upstream_delay-14,The quality_inspection_etl trigger file did not show up. Please check before the 08:00 planning meeting.,upstream_delay
+upstream_delay-14,The sewing_output_hourly trigger file did not show up. Please check before the 08:00 planning meeting.,upstream_delay
+upstream_delay-15,"Data for the night shift is delayed, gateway sync is behind by 10 minutes.",upstream_delay
+upstream_delay-15,"Data for the night shift is delayed, gateway sync is behind by 48 minutes. Please check before the 08:00 planning meeting.",upstream_delay
+upstream_delay-15,"Data for the night shift is delayed, gateway sync is behind by 42 minutes. Retry 2 of 3 failed.",upstream_delay
+upstream_delay-15,"Data for the night shift is delayed, gateway sync is behind by 14 minutes. Please check before the 08:00 planning meeting.",upstream_delay
+upstream_delay-16,Replication lag from the ERP database is 34 minutes. Retry 2 of 3 failed.,upstream_delay
+upstream_delay-16,Replication lag from the ERP database is 52 minutes. The production dashboard is affected.,upstream_delay
+upstream_delay-16,Replication lag from the ERP database is 18 minutes. This also happened last week.,upstream_delay
+upstream_delay-16,Replication lag from the ERP database is 61 minutes. Morning report is blocked.,upstream_delay
+upstream_delay-17,Waiting on the finance system to publish dim_plant. Please check before the 08:00 planning meeting.,upstream_delay
+upstream_delay-17,Waiting on the finance system to publish fct_defects. This also happened last week.,upstream_delay
+upstream_delay-17,Waiting on the finance system to publish fct_line_output.,upstream_delay
+upstream_delay-17,Waiting on the finance system to publish dim_plant. Please check before the 08:00 planning meeting.,upstream_delay
+upstream_delay-18,Freshness alert: fct_fabric_usage has not been updated since the previous day. This also happened last week.,upstream_delay
+upstream_delay-18,Freshness alert: fct_line_output has not been updated since the previous day. Run is marked failed in Airflow.,upstream_delay
+upstream_delay-18,Freshness alert: stg_attendance has not been updated since the previous day.,upstream_delay
+upstream_delay-18,Freshness alert: dim_plant has not been updated since the previous day.,upstream_delay
+upstream_delay-19,Producer for machine-events stopped sending events and consumers are idle.,upstream_delay
+upstream_delay-19,Producer for machine-events stopped sending events and consumers are idle.,upstream_delay
+upstream_delay-19,Producer for quality-scans stopped sending events and consumers are idle. Retry 2 of 3 failed.,upstream_delay
+upstream_delay-19,Producer for quality-scans stopped sending events and consumers are idle. Please check before the 08:00 planning meeting.,upstream_delay
+extra-schema_change-00,Column order_qty was removed from dim_plant by the source team.,schema_change
+extra-schema_change-00,Column lot_number was removed from stg_attendance by the source team.,schema_change
+extra-schema_change-00,Column shift_id was removed from fct_defects by the source team. Retry 2 of 3 failed.,schema_change
+extra-schema_change-00,Column ship_date was removed from stg_attendance by the source team. This also happened last week.,schema_change
+extra-schema_change-01,New column appeared in fct_line_output and the loader does not recognise it. Morning report is blocked.,schema_change
+extra-schema_change-01,New column appeared in fct_line_output and the loader does not recognise it.,schema_change
+extra-schema_change-01,New column appeared in dim_plant and the loader does not recognise it. This also happened last week.,schema_change
+extra-schema_change-01,New column appeared in dim_plant and the loader does not recognise it.,schema_change
+extra-schema_change-02,Type mismatch: cannot cast line_no from STRING to INTEGER in dim_plant. Retry 2 of 3 failed.,schema_change
+extra-schema_change-02,Type mismatch: cannot cast line_no from STRING to INTEGER in fct_line_output.,schema_change
+extra-schema_change-02,Type mismatch: cannot cast line_no from STRING to INTEGER in dim_plant. Morning report is blocked.,schema_change
+extra-schema_change-02,Type mismatch: cannot cast lot_number from STRING to INTEGER in dim_style. Retry 2 of 3 failed.,schema_change
+extra-schema_change-03,dim_style structure is different from the expected definition. The production dashboard is affected.,schema_change
+extra-schema_change-03,fct_defects structure is different from the expected definition. Morning report is blocked.,schema_change
+extra-schema_change-03,stg_purchase_orders structure is different from the expected definition.,schema_change
+extra-schema_change-03,stg_shipments structure is different from the expected definition. The production dashboard is affected.,schema_change
+extra-schema_change-04,"Field style_code was renamed upstream, mapping in payroll_hours_feed is broken.",schema_change
+extra-schema_change-04,"Field ship_date was renamed upstream, mapping in shipment_tracker is broken. Morning report is blocked.",schema_change
+extra-schema_change-04,"Field order_qty was renamed upstream, mapping in cutting_plan_load is broken. Run is marked failed in Airflow.",schema_change
+extra-schema_change-04,"Field line_no was renamed upstream, mapping in payroll_hours_feed is broken.",schema_change
+extra-schema_change-05,Schema drift detected on stg_shipments. This also happened last week.,schema_change
+extra-schema_change-05,Schema drift detected on stg_shipments.,schema_change
+extra-schema_change-05,Schema drift detected on stg_attendance. Retry 2 of 3 failed.,schema_change
+extra-schema_change-05,Schema drift detected on stg_purchase_orders. Morning report is blocked.,schema_change
+extra-schema_change-06,Expected 10 fields in the file but the header has a different set. Run is marked failed in Airflow.,schema_change
+extra-schema_change-06,Expected 55 fields in the file but the header has a different set. Morning report is blocked.,schema_change
+extra-schema_change-06,Expected 8 fields in the file but the header has a different set. Morning report is blocked.,schema_change
+extra-schema_change-06,Expected 11 fields in the file but the header has a different set. Please check before the 08:00 planning meeting.,schema_change
+extra-schema_change-07,"Deserialization error on quality-scans, message format has a new version. Retry 2 of 3 failed.",schema_change
+extra-schema_change-07,"Deserialization error on gateway-telemetry, message format has a new version.",schema_change
+extra-schema_change-07,"Deserialization error on machine-events, message format has a new version.",schema_change
+extra-schema_change-07,"Deserialization error on order-updates, message format has a new version. The production dashboard is affected.",schema_change
+extra-schema_change-08,Merge into fct_fabric_usage fails because column names do not match. Run is marked failed in Airflow.,schema_change
+extra-schema_change-08,Merge into dim_plant fails because column names do not match. Morning report is blocked.,schema_change
+extra-schema_change-08,Merge into stg_attendance fails because column names do not match. The production dashboard is affected.,schema_change
+extra-schema_change-08,Merge into fct_line_output fails because column names do not match. Run is marked failed in Airflow.,schema_change
+extra-schema_change-09,"Invalid field reference line_no in payroll_hours_feed, the field no longer exists. Run is marked failed in Airflow.",schema_change
+extra-schema_change-09,"Invalid field reference shift_id in order_sync, the field no longer exists. Retry 2 of 3 failed.",schema_change
+extra-schema_change-09,"Invalid field reference ship_date in dye_lot_import, the field no longer exists. Run is marked failed in Airflow.",schema_change
+extra-schema_change-09,"Invalid field reference order_qty in sewing_output_hourly, the field no longer exists. Please check before the 08:00 planning meeting.",schema_change
+extra-schema_change-10,Table definition of fct_fabric_usage changed after the ERP upgrade.,schema_change
+extra-schema_change-10,Table definition of stg_purchase_orders changed after the ERP upgrade. This also happened last week.,schema_change
+extra-schema_change-10,Table definition of stg_shipments changed after the ERP upgrade. Please check before the 08:00 planning meeting.,schema_change
+extra-schema_change-10,Table definition of dim_plant changed after the ERP upgrade.,schema_change
+extra-schema_change-11,Nullable mode of defect_count was changed and the load is incompatible. Please check before the 08:00 planning meeting.,schema_change
+extra-schema_change-11,Nullable mode of defect_count was changed and the load is incompatible. Retry 2 of 3 failed.,schema_change
+extra-schema_change-11,Nullable mode of shift_id was changed and the load is incompatible.,schema_change
+extra-schema_change-11,Nullable mode of line_no was changed and the load is incompatible.,schema_change
+extra-schema_change-12,"XML layout from the vendor was modified, parser cannot find element order_qty. This also happened last week.",schema_change
+extra-schema_change-12,"XML layout from the vendor was modified, parser cannot find element order_qty. The production dashboard is affected.",schema_change
+extra-schema_change-12,"XML layout from the vendor was modified, parser cannot find element line_no. Run is marked failed in Airflow.",schema_change
+extra-schema_change-12,"XML layout from the vendor was modified, parser cannot find element ship_date. This also happened last week.",schema_change
+extra-schema_change-13,The producer added a mandatory field to the quality-scans event format. This also happened last week.,schema_change
+extra-schema_change-13,The producer added a mandatory field to the order-updates event format. Morning report is blocked.,schema_change
+extra-schema_change-13,The producer added a mandatory field to the quality-scans event format. Run is marked failed in Airflow.,schema_change
+extra-schema_change-13,The producer added a mandatory field to the machine-events event format. Run is marked failed in Airflow.,schema_change
+extra-schema_change-14,Decimal precision of lot_number was altered in the source definition. Please check before the 08:00 planning meeting.,schema_change
+extra-schema_change-14,Decimal precision of lot_number was altered in the source definition. Please check before the 08:00 planning meeting.,schema_change
+extra-schema_change-14,Decimal precision of shift_id was altered in the source definition. Run is marked failed in Airflow.,schema_change
+extra-schema_change-14,Decimal precision of lot_number was altered in the source definition. Please check before the 08:00 planning meeting.,schema_change
+extra-schema_change-15,Column order in the CSV layout no longer matches fct_fabric_usage. The production dashboard is affected.,schema_change
+extra-schema_change-15,Column order in the CSV layout no longer matches dim_style. Morning report is blocked.,schema_change
+extra-schema_change-15,Column order in the CSV layout no longer matches dim_style. The production dashboard is affected.,schema_change
+extra-schema_change-15,Column order in the CSV layout no longer matches stg_attendance. Please check before the 08:00 planning meeting.,schema_change
+extra-schema_change-16,Missing column ship_date in the parquet file for fct_line_output. Please check before the 08:00 planning meeting.,schema_change
+extra-schema_change-16,Missing column shift_id in the parquet file for fct_fabric_usage. Please check before the 08:00 planning meeting.,schema_change
+extra-schema_change-16,Missing column style_code in the parquet file for fct_defects.,schema_change
+extra-schema_change-16,Missing column shift_id in the parquet file for dim_style. Morning report is blocked.,schema_change
+extra-schema_change-17,Mapping error: source attribute order_qty is unknown to cutting_plan_load. The production dashboard is affected.,schema_change
+extra-schema_change-17,Mapping error: source attribute ship_date is unknown to order_sync. This also happened last week.,schema_change
+extra-schema_change-17,Mapping error: source attribute style_code is unknown to cutting_plan_load. Retry 2 of 3 failed.,schema_change
+extra-schema_change-17,Mapping error: source attribute defect_count is unknown to sewing_output_hourly. The production dashboard is affected.,schema_change
+extra-schema_change-18,DDL change on dim_style broke the dependent model.,schema_change
+extra-schema_change-18,DDL change on stg_purchase_orders broke the dependent model. Morning report is blocked.,schema_change
+extra-schema_change-18,DDL change on dim_plant broke the dependent model.,schema_change
+extra-schema_change-18,DDL change on stg_shipments broke the dependent model. Please check before the 08:00 planning meeting.,schema_change
+extra-schema_change-19,"Incompatible schema update for dim_style, fields were dropped. Morning report is blocked.",schema_change
+extra-schema_change-19,"Incompatible schema update for stg_shipments, fields were dropped. Morning report is blocked.",schema_change
+extra-schema_change-19,"Incompatible schema update for stg_purchase_orders, fields were dropped. Morning report is blocked.",schema_change
+extra-schema_change-19,"Incompatible schema update for fct_line_output, fields were dropped. Please check before the 08:00 planning meeting.",schema_change
+extra-schema_change-20,"Transformation refers to style_code, which was deleted from the source layout. Please check before the 08:00 planning meeting.",schema_change
+extra-schema_change-20,"Transformation refers to shift_id, which was deleted from the source layout.",schema_change
+extra-schema_change-20,"Transformation refers to line_no, which was deleted from the source layout. This also happened last week.",schema_change
+extra-schema_change-20,"Transformation refers to ship_date, which was deleted from the source layout. Please check before the 08:00 planning meeting.",schema_change
+extra-schema_change-21,Array type received for style_code where a plain string field is defined. This also happened last week.,schema_change
+extra-schema_change-21,Array type received for line_no where a plain string field is defined.,schema_change
+extra-schema_change-21,Array type received for shift_id where a plain string field is defined. The production dashboard is affected.,schema_change
+extra-schema_change-21,Array type received for shift_id where a plain string field is defined.,schema_change
+extra-schema_change-22,"Schema validation error, event on machine-events has unexpected attributes. Please check before the 08:00 planning meeting.",schema_change
+extra-schema_change-22,"Schema validation error, event on quality-scans has unexpected attributes. Retry 2 of 3 failed.",schema_change
+extra-schema_change-22,"Schema validation error, event on quality-scans has unexpected attributes. This also happened last week.",schema_change
+extra-schema_change-22,"Schema validation error, event on gateway-telemetry has unexpected attributes.",schema_change
+extra-schema_change-23,Source system release changed the names of several fields in fct_defects. Please check before the 08:00 planning meeting.,schema_change
+extra-schema_change-23,Source system release changed the names of several fields in fct_line_output. Morning report is blocked.,schema_change
+extra-schema_change-23,Source system release changed the names of several fields in stg_attendance. Please check before the 08:00 planning meeting.,schema_change
+extra-schema_change-23,Source system release changed the names of several fields in stg_purchase_orders. The production dashboard is affected.,schema_change
+extra-data_quality-00,"Null check failed, defect_count is empty in 27 records. Please check before the 08:00 planning meeting.",data_quality
+extra-data_quality-00,"Null check failed, ship_date is empty in 92 records.",data_quality
+extra-data_quality-00,"Null check failed, defect_count is empty in 78 records. Retry 2 of 3 failed.",data_quality
+extra-data_quality-00,"Null check failed, line_no is empty in 7 records. Please check before the 08:00 planning meeting.",data_quality
+extra-data_quality-01,Duplicate rows detected in fct_defects. Retry 2 of 3 failed.,data_quality
+extra-data_quality-01,Duplicate rows detected in dim_plant. Morning report is blocked.,data_quality
+extra-data_quality-01,Duplicate rows detected in stg_attendance. The production dashboard is affected.,data_quality
+extra-data_quality-01,Duplicate rows detected in dim_plant. Run is marked failed in Airflow.,data_quality
+extra-data_quality-02,Values in shift_id are out of range. Retry 2 of 3 failed.,data_quality
+extra-data_quality-02,Values in defect_count are out of range. Retry 2 of 3 failed.,data_quality
+extra-data_quality-02,Values in defect_count are out of range.,data_quality
+extra-data_quality-02,Values in shift_id are out of range. Morning report is blocked.,data_quality
+extra-data_quality-03,Totals in fct_line_output are incorrect and do not match the source. Morning report is blocked.,data_quality
+extra-data_quality-03,Totals in stg_shipments are incorrect and do not match the source. Run is marked failed in Airflow.,data_quality
+extra-data_quality-03,Totals in stg_attendance are incorrect and do not match the source. The production dashboard is affected.,data_quality
+extra-data_quality-03,Totals in fct_fabric_usage are incorrect and do not match the source. The production dashboard is affected.,data_quality
+extra-data_quality-04,92 invalid records found by the validation rules in fct_line_output. Please check before the 08:00 planning meeting.,data_quality
+extra-data_quality-04,43 invalid records found by the validation rules in dim_plant. Please check before the 08:00 planning meeting.,data_quality
+extra-data_quality-04,40 invalid records found by the validation rules in fct_defects.,data_quality
+extra-data_quality-04,88 invalid records found by the validation rules in stg_purchase_orders. Retry 2 of 3 failed.,data_quality
+extra-data_quality-05,"Row count check failed, fct_defects has fewer records than usual.",data_quality
+extra-data_quality-05,"Row count check failed, dim_plant has fewer records than usual. Run is marked failed in Airflow.",data_quality
+extra-data_quality-05,"Row count check failed, dim_style has fewer records than usual. The production dashboard is affected.",data_quality
+extra-data_quality-05,"Row count check failed, stg_purchase_orders has fewer records than usual. Please check before the 08:00 planning meeting.",data_quality
+extra-data_quality-06,"Wrong values reported in order_qty, numbers look unrealistic. Please check before the 08:00 planning meeting.",data_quality
+extra-data_quality-06,"Wrong values reported in ship_date, numbers look unrealistic.",data_quality
+extra-data_quality-06,"Wrong values reported in order_qty, numbers look unrealistic. Please check before the 08:00 planning meeting.",data_quality
+extra-data_quality-06,"Wrong values reported in ship_date, numbers look unrealistic. Run is marked failed in Airflow.",data_quality
+extra-data_quality-07,Repeated entries for the same key in stg_shipments. Morning report is blocked.,data_quality
+extra-data_quality-07,Repeated entries for the same key in fct_defects.,data_quality
+extra-data_quality-07,Repeated entries for the same key in stg_purchase_orders. Retry 2 of 3 failed.,data_quality
+extra-data_quality-07,Repeated entries for the same key in dim_style.,data_quality
+extra-data_quality-08,Data test failed: ship_date contains unexpected codes.,data_quality
+extra-data_quality-08,Data test failed: style_code contains unexpected codes. This also happened last week.,data_quality
+extra-data_quality-08,Data test failed: defect_count contains unexpected codes. The production dashboard is affected.,data_quality
+extra-data_quality-08,Data test failed: ship_date contains unexpected codes. This also happened last week.,data_quality
+extra-data_quality-09,"Sum of shift_id is 32 percent higher than normal, possible double counting.",data_quality
+extra-data_quality-09,"Sum of shift_id is 82 percent higher than normal, possible double counting.",data_quality
+extra-data_quality-09,"Sum of ship_date is 56 percent higher than normal, possible double counting.",data_quality
+extra-data_quality-09,"Sum of shift_id is 40 percent higher than normal, possible double counting. This also happened last week.",data_quality
+extra-data_quality-10,Records in fct_fabric_usage have inconsistent units for style_code. Please check before the 08:00 planning meeting.,data_quality
+extra-data_quality-10,Records in dim_style have inconsistent units for style_code. This also happened last week.,data_quality
+extra-data_quality-10,Records in fct_line_output have inconsistent units for lot_number. Retry 2 of 3 failed.,data_quality
+extra-data_quality-10,Records in fct_fabric_usage have inconsistent units for shift_id. The production dashboard is affected.,data_quality
+extra-data_quality-11,"Accuracy problem, stg_shipments figures disagree with the shop floor count. This also happened last week.",data_quality
+extra-data_quality-11,"Accuracy problem, stg_purchase_orders figures disagree with the shop floor count.",data_quality
+extra-data_quality-11,"Accuracy problem, stg_attendance figures disagree with the shop floor count. Run is marked failed in Airflow.",data_quality
+extra-data_quality-11,"Accuracy problem, fct_defects figures disagree with the shop floor count. Retry 2 of 3 failed.",data_quality
+extra-data_quality-12,Missing values in order_qty exceed the 45 percent tolerance. Run is marked failed in Airflow.,data_quality
+extra-data_quality-12,Missing values in line_no exceed the 27 percent tolerance.,data_quality
+extra-data_quality-12,Missing values in line_no exceed the 55 percent tolerance.,data_quality
+extra-data_quality-12,Missing values in ship_date exceed the 68 percent tolerance. Please check before the 08:00 planning meeting.,data_quality
+extra-data_quality-13,Bad records: 21 rows contain malformed dates.,data_quality
+extra-data_quality-13,Bad records: 64 rows contain malformed dates. Please check before the 08:00 planning meeting.,data_quality
+extra-data_quality-13,Bad records: 84 rows contain malformed dates. Retry 2 of 3 failed.,data_quality
+extra-data_quality-13,Bad records: 4 rows contain malformed dates. Retry 2 of 3 failed.,data_quality
+extra-data_quality-14,Completeness check on stg_shipments shows 65 rows without a plant.,data_quality
+extra-data_quality-14,Completeness check on fct_fabric_usage shows 20 rows without a plant. The production dashboard is affected.,data_quality
+extra-data_quality-14,Completeness check on dim_style shows 56 rows without a plant. Please check before the 08:00 planning meeting.,data_quality
+extra-data_quality-14,Completeness check on stg_purchase_orders shows 20 rows without a plant. Retry 2 of 3 failed.,data_quality
+extra-data_quality-15,Expectation suite reports incorrect distribution in defect_count. The production dashboard is affected.,data_quality
+extra-data_quality-15,Expectation suite reports incorrect distribution in defect_count. Morning report is blocked.,data_quality
+extra-data_quality-15,Expectation suite reports incorrect distribution in order_qty. Retry 2 of 3 failed.,data_quality
+extra-data_quality-15,Expectation suite reports incorrect distribution in lot_number. Retry 2 of 3 failed.,data_quality
+extra-data_quality-16,Zero quantities loaded for 28 orders in stg_purchase_orders.,data_quality
+extra-data_quality-16,Zero quantities loaded for 58 orders in fct_defects. Please check before the 08:00 planning meeting.,data_quality
+extra-data_quality-16,Zero quantities loaded for 85 orders in stg_attendance. Run is marked failed in Airflow.,data_quality
+extra-data_quality-16,Zero quantities loaded for 13 orders in dim_style. Retry 2 of 3 failed.,data_quality
+extra-data_quality-17,"Reconciliation failed, record totals differ between fct_line_output and the ledger.",data_quality
+extra-data_quality-17,"Reconciliation failed, record totals differ between dim_plant and the ledger. Run is marked failed in Airflow.",data_quality
+extra-data_quality-17,"Reconciliation failed, record totals differ between stg_shipments and the ledger. The production dashboard is affected.",data_quality
+extra-data_quality-17,"Reconciliation failed, record totals differ between stg_attendance and the ledger. Morning report is blocked.",data_quality
+extra-data_quality-18,Garbled characters found in order_qty for 71 rows.,data_quality
+extra-data_quality-18,Garbled characters found in ship_date for 56 rows. Run is marked failed in Airflow.,data_quality
+extra-data_quality-18,Garbled characters found in shift_id for 87 rows. Please check before the 08:00 planning meeting.,data_quality
+extra-data_quality-18,Garbled characters found in style_code for 33 rows.,data_quality
+extra-data_quality-19,"Unmatched keys, 59 records in stg_purchase_orders do not exist in the reference list. Please check before the 08:00 planning meeting.",data_quality
+extra-data_quality-19,"Unmatched keys, 89 records in fct_fabric_usage do not exist in the reference list. This also happened last week.",data_quality
+extra-data_quality-19,"Unmatched keys, 62 records in dim_style do not exist in the reference list. The production dashboard is affected.",data_quality
+extra-data_quality-19,"Unmatched keys, 40 records in dim_plant do not exist in the reference list.",data_quality
+extra-data_quality-20,"Average of defect_count jumped suddenly, values look wrong. Retry 2 of 3 failed.",data_quality
+extra-data_quality-20,"Average of order_qty jumped suddenly, values look wrong. Morning report is blocked.",data_quality
+extra-data_quality-20,"Average of order_qty jumped suddenly, values look wrong. Please check before the 08:00 planning meeting.",data_quality
+extra-data_quality-20,"Average of shift_id jumped suddenly, values look wrong. Please check before the 08:00 planning meeting.",data_quality
+extra-data_quality-21,Quality rule violated: lot_number must be positive.,data_quality
+extra-data_quality-21,Quality rule violated: lot_number must be positive. Run is marked failed in Airflow.,data_quality
+extra-data_quality-21,Quality rule violated: ship_date must be positive. Retry 2 of 3 failed.,data_quality
+extra-data_quality-21,Quality rule violated: lot_number must be positive. Morning report is blocked.,data_quality
+extra-data_quality-22,"Same batch was loaded twice into fct_defects, rows are duplicated.",data_quality
+extra-data_quality-22,"Same batch was loaded twice into fct_line_output, rows are duplicated. This also happened last week.",data_quality
+extra-data_quality-22,"Same batch was loaded twice into stg_purchase_orders, rows are duplicated.",data_quality
+extra-data_quality-22,"Same batch was loaded twice into fct_fabric_usage, rows are duplicated. The production dashboard is affected.",data_quality
+extra-data_quality-23,"Implausible percentages in shift_id, some records are above the valid maximum. The production dashboard is affected.",data_quality
+extra-data_quality-23,"Implausible percentages in shift_id, some records are above the valid maximum. The production dashboard is affected.",data_quality
+extra-data_quality-23,"Implausible percentages in line_no, some records are above the valid maximum.",data_quality
+extra-data_quality-23,"Implausible percentages in order_qty, some records are above the valid maximum. Run is marked failed in Airflow.",data_quality
+extra-access_permission-00,403 Forbidden when quality_inspection_etl reads fct_line_output.,access_permission
+extra-access_permission-00,403 Forbidden when shipment_tracker reads dim_style. The production dashboard is affected.,access_permission
+extra-access_permission-00,403 Forbidden when order_sync reads dim_style.,access_permission
+extra-access_permission-00,403 Forbidden when order_sync reads stg_attendance. Run is marked failed in Airflow.,access_permission
+extra-access_permission-01,Service account does not have the required role on fct_fabric_usage. Retry 2 of 3 failed.,access_permission
+extra-access_permission-01,Service account does not have the required role on dim_plant. Run is marked failed in Airflow.,access_permission
+extra-access_permission-01,Service account does not have the required role on fct_defects. Morning report is blocked.,access_permission
+extra-access_permission-01,Service account does not have the required role on fct_fabric_usage. The production dashboard is affected.,access_permission
+extra-access_permission-02,Access denied to the bucket for shipment_tracker. Please check before the 08:00 planning meeting.,access_permission
+extra-access_permission-02,Access denied to the bucket for order_sync. Please check before the 08:00 planning meeting.,access_permission
+extra-access_permission-02,Access denied to the bucket for payroll_hours_feed. Run is marked failed in Airflow.,access_permission
+extra-access_permission-02,Access denied to the bucket for sewing_output_hourly.,access_permission
+extra-access_permission-03,Credentials used by quality_inspection_etl are invalid. Morning report is blocked.,access_permission
+extra-access_permission-03,Credentials used by sewing_output_hourly are invalid. This also happened last week.,access_permission
+extra-access_permission-03,Credentials used by shipment_tracker are invalid. Run is marked failed in Airflow.,access_permission
+extra-access_permission-03,Credentials used by sewing_output_hourly are invalid.,access_permission
+extra-access_permission-04,Password expired for the database user of dye_lot_import. This also happened last week.,access_permission
+extra-access_permission-04,Password expired for the database user of sewing_output_hourly. Retry 2 of 3 failed.,access_permission
+extra-access_permission-04,Password expired for the database user of cutting_plan_load.,access_permission
+extra-access_permission-04,Password expired for the database user of payroll_hours_feed.,access_permission
+extra-access_permission-05,Unauthorized: authentication failed for the source API.,access_permission
+extra-access_permission-05,Unauthorized: authentication failed for the source API. Retry 2 of 3 failed.,access_permission
+extra-access_permission-05,Unauthorized: authentication failed for the source API.,access_permission
+extra-access_permission-05,Unauthorized: authentication failed for the source API.,access_permission
+extra-access_permission-06,IAM policy change removed access to dim_style. Run is marked failed in Airflow.,access_permission
+extra-access_permission-06,IAM policy change removed access to dim_style. The production dashboard is affected.,access_permission
+extra-access_permission-06,IAM policy change removed access to fct_line_output. The production dashboard is affected.,access_permission
+extra-access_permission-06,IAM policy change removed access to fct_fabric_usage. Run is marked failed in Airflow.,access_permission
+extra-access_permission-07,"User cannot open the dataset, permission is missing. The production dashboard is affected.",access_permission
+extra-access_permission-07,"User cannot open the dataset, permission is missing. Retry 2 of 3 failed.",access_permission
+extra-access_permission-07,"User cannot open the dataset, permission is missing.",access_permission
+extra-access_permission-07,"User cannot open the dataset, permission is missing. Run is marked failed in Airflow.",access_permission
+extra-access_permission-08,Token expired and dye_lot_import could not sign in.,access_permission
+extra-access_permission-08,Token expired and dye_lot_import could not sign in. Retry 2 of 3 failed.,access_permission
+extra-access_permission-08,Token expired and dye_lot_import could not sign in. Please check before the 08:00 planning meeting.,access_permission
+extra-access_permission-08,Token expired and shipment_tracker could not sign in. Retry 2 of 3 failed.,access_permission
+extra-access_permission-09,Insufficient privileges to write into fct_fabric_usage. The production dashboard is affected.,access_permission
+extra-access_permission-09,Insufficient privileges to write into fct_defects. Morning report is blocked.,access_permission
+extra-access_permission-09,Insufficient privileges to write into fct_line_output. Morning report is blocked.,access_permission
+extra-access_permission-09,Insufficient privileges to write into dim_style. The production dashboard is affected.,access_permission
+extra-access_permission-10,The identity running order_sync was denied by policy.,access_permission
+extra-access_permission-10,The identity running dye_lot_import was denied by policy. This also happened last week.,access_permission
+extra-access_permission-10,The identity running dye_lot_import was denied by policy.,access_permission
+extra-access_permission-10,The identity running order_sync was denied by policy. The production dashboard is affected.,access_permission
+extra-access_permission-11,Private key was rotated and dye_lot_import still uses the old credential. This also happened last week.,access_permission
+extra-access_permission-11,Private key was rotated and sewing_output_hourly still uses the old credential.,access_permission
+extra-access_permission-11,Private key was rotated and shipment_tracker still uses the old credential.,access_permission
+extra-access_permission-11,Private key was rotated and sewing_output_hourly still uses the old credential. Retry 2 of 3 failed.,access_permission
+extra-access_permission-12,Not authorized to publish to machine-events. Morning report is blocked.,access_permission
+extra-access_permission-12,Not authorized to publish to quality-scans. Morning report is blocked.,access_permission
+extra-access_permission-12,Not authorized to publish to order-updates. Retry 2 of 3 failed.,access_permission
+extra-access_permission-12,Not authorized to publish to order-updates. Morning report is blocked.,access_permission
+extra-access_permission-13,"Grant on stg_purchase_orders was removed, reader role is needed. Run is marked failed in Airflow.",access_permission
+extra-access_permission-13,"Grant on dim_style was removed, reader role is needed.",access_permission
+extra-access_permission-13,"Grant on stg_shipments was removed, reader role is needed. Run is marked failed in Airflow.",access_permission
+extra-access_permission-13,"Grant on dim_plant was removed, reader role is needed. Please check before the 08:00 planning meeting.",access_permission
+extra-access_permission-14,Login failed for the quality_inspection_etl account.,access_permission
+extra-access_permission-14,Login failed for the fabric_inventory_daily account.,access_permission
+extra-access_permission-14,Login failed for the fabric_inventory_daily account. The production dashboard is affected.,access_permission
+extra-access_permission-14,Login failed for the quality_inspection_etl account. This also happened last week.,access_permission
+extra-access_permission-15,"Request rejected by the security policy, access is restricted. The production dashboard is affected.",access_permission
+extra-access_permission-15,"Request rejected by the security policy, access is restricted.",access_permission
+extra-access_permission-15,"Request rejected by the security policy, access is restricted.",access_permission
+extra-access_permission-15,"Request rejected by the security policy, access is restricted. Run is marked failed in Airflow.",access_permission
+extra-access_permission-16,Account locked after failed sign-in attempts by order_sync.,access_permission
+extra-access_permission-16,Account locked after failed sign-in attempts by fabric_inventory_daily.,access_permission
+extra-access_permission-16,Account locked after failed sign-in attempts by fabric_inventory_daily. The production dashboard is affected.,access_permission
+extra-access_permission-16,Account locked after failed sign-in attempts by order_sync.,access_permission
+extra-access_permission-17,Permission bigquery.jobs.create is required for payroll_hours_feed. Please check before the 08:00 planning meeting.,access_permission
+extra-access_permission-17,Permission bigquery.jobs.create is required for order_sync. The production dashboard is affected.,access_permission
+extra-access_permission-17,Permission bigquery.jobs.create is required for sewing_output_hourly. Retry 2 of 3 failed.,access_permission
+extra-access_permission-17,Permission bigquery.jobs.create is required for order_sync. The production dashboard is affected.,access_permission
+extra-access_permission-18,Certificate used to authenticate payroll_hours_feed has expired.,access_permission
+extra-access_permission-18,Certificate used to authenticate shipment_tracker has expired. This also happened last week.,access_permission
+extra-access_permission-18,Certificate used to authenticate order_sync has expired. Retry 2 of 3 failed.,access_permission
+extra-access_permission-18,Certificate used to authenticate sewing_output_hourly has expired. Please check before the 08:00 planning meeting.,access_permission
+extra-access_permission-19,"Access to the encrypted dataset refused, no decrypt permission. The production dashboard is affected.",access_permission
+extra-access_permission-19,"Access to the encrypted dataset refused, no decrypt permission. Retry 2 of 3 failed.",access_permission
+extra-access_permission-19,"Access to the encrypted dataset refused, no decrypt permission.",access_permission
+extra-access_permission-19,"Access to the encrypted dataset refused, no decrypt permission. The production dashboard is affected.",access_permission
+extra-access_permission-20,Security team disabled the service account behind quality_inspection_etl. Retry 2 of 3 failed.,access_permission
+extra-access_permission-20,Security team disabled the service account behind quality_inspection_etl.,access_permission
+extra-access_permission-20,Security team disabled the service account behind fabric_inventory_daily. Morning report is blocked.,access_permission
+extra-access_permission-20,Security team disabled the service account behind order_sync. Morning report is blocked.,access_permission
+extra-access_permission-21,The job has no rights to list objects in the bucket.,access_permission
+extra-access_permission-21,The job has no rights to list objects in the bucket. Retry 2 of 3 failed.,access_permission
+extra-access_permission-21,The job has no rights to list objects in the bucket. Retry 2 of 3 failed.,access_permission
+extra-access_permission-21,The job has no rights to list objects in the bucket. Morning report is blocked.,access_permission
+extra-access_permission-22,"Host is not on the allow list, connection to the database refused by policy. The production dashboard is affected.",access_permission
+extra-access_permission-22,"Host is not on the allow list, connection to the database refused by policy. The production dashboard is affected.",access_permission
+extra-access_permission-22,"Host is not on the allow list, connection to the database refused by policy. The production dashboard is affected.",access_permission
+extra-access_permission-22,"Host is not on the allow list, connection to the database refused by policy. Retry 2 of 3 failed.",access_permission
+extra-access_permission-23,Dataset owner removed the group that gives access to stg_attendance.,access_permission
+extra-access_permission-23,Dataset owner removed the group that gives access to fct_fabric_usage. This also happened last week.,access_permission
+extra-access_permission-23,Dataset owner removed the group that gives access to stg_attendance. Run is marked failed in Airflow.,access_permission
+extra-access_permission-23,Dataset owner removed the group that gives access to stg_attendance. This also happened last week.,access_permission
+extra-resource_limit-00,Out of memory error in shipment_tracker. Please check before the 08:00 planning meeting.,resource_limit
+extra-resource_limit-00,Out of memory error in fabric_inventory_daily. This also happened last week.,resource_limit
+extra-resource_limit-00,Out of memory error in payroll_hours_feed. The production dashboard is affected.,resource_limit
+extra-resource_limit-00,Out of memory error in sewing_output_hourly. The production dashboard is affected.,resource_limit
+extra-resource_limit-01,CPU quota exceeded in the region. The production dashboard is affected.,resource_limit
+extra-resource_limit-01,CPU quota exceeded in the region. Morning report is blocked.,resource_limit
+extra-resource_limit-01,CPU quota exceeded in the region. Please check before the 08:00 planning meeting.,resource_limit
+extra-resource_limit-01,CPU quota exceeded in the region. Run is marked failed in Airflow.,resource_limit
+extra-resource_limit-02,Job exceeded the maximum execution time of 37 minutes.,resource_limit
+extra-resource_limit-02,Job exceeded the maximum execution time of 34 minutes. Morning report is blocked.,resource_limit
+extra-resource_limit-02,Job exceeded the maximum execution time of 39 minutes. Please check before the 08:00 planning meeting.,resource_limit
+extra-resource_limit-02,Job exceeded the maximum execution time of 56 minutes.,resource_limit
+extra-resource_limit-03,Memory limit reached while processing dim_style. Retry 2 of 3 failed.,resource_limit
+extra-resource_limit-03,Memory limit reached while processing fct_fabric_usage. The production dashboard is affected.,resource_limit
+extra-resource_limit-03,Memory limit reached while processing dim_style. Please check before the 08:00 planning meeting.,resource_limit
+extra-resource_limit-03,Memory limit reached while processing stg_shipments. Run is marked failed in Airflow.,resource_limit
+extra-resource_limit-04,"Too many requests, API quota exhausted. Please check before the 08:00 planning meeting.",resource_limit
+extra-resource_limit-04,"Too many requests, API quota exhausted.",resource_limit
+extra-resource_limit-04,"Too many requests, API quota exhausted.",resource_limit
+extra-resource_limit-04,"Too many requests, API quota exhausted. The production dashboard is affected.",resource_limit
+extra-resource_limit-05,Cluster has no free capacity to run quality_inspection_etl. This also happened last week.,resource_limit
+extra-resource_limit-05,Cluster has no free capacity to run shipment_tracker.,resource_limit
+extra-resource_limit-05,Cluster has no free capacity to run quality_inspection_etl. This also happened last week.,resource_limit
+extra-resource_limit-05,Cluster has no free capacity to run fabric_inventory_daily.,resource_limit
+extra-resource_limit-06,Disk space is exhausted on the worker nodes. Run is marked failed in Airflow.,resource_limit
+extra-resource_limit-06,Disk space is exhausted on the worker nodes. The production dashboard is affected.,resource_limit
+extra-resource_limit-06,Disk space is exhausted on the worker nodes. Run is marked failed in Airflow.,resource_limit
+extra-resource_limit-06,Disk space is exhausted on the worker nodes. Please check before the 08:00 planning meeting.,resource_limit
+extra-resource_limit-07,Query needs more slots than are available. The production dashboard is affected.,resource_limit
+extra-resource_limit-07,Query needs more slots than are available. Morning report is blocked.,resource_limit
+extra-resource_limit-07,Query needs more slots than are available. The production dashboard is affected.,resource_limit
+extra-resource_limit-07,Query needs more slots than are available.,resource_limit
+extra-resource_limit-08,sewing_output_hourly was throttled because the rate limit was exceeded.,resource_limit
+extra-resource_limit-08,shipment_tracker was throttled because the rate limit was exceeded. The production dashboard is affected.,resource_limit
+extra-resource_limit-08,dye_lot_import was throttled because the rate limit was exceeded. Please check before the 08:00 planning meeting.,resource_limit
+extra-resource_limit-08,shipment_tracker was throttled because the rate limit was exceeded. Please check before the 08:00 planning meeting.,resource_limit
+extra-resource_limit-09,"Container restarted, memory usage was above 48 GB.",resource_limit
+extra-resource_limit-09,"Container restarted, memory usage was above 55 GB. Please check before the 08:00 planning meeting.",resource_limit
+extra-resource_limit-09,"Container restarted, memory usage was above 44 GB.",resource_limit
+extra-resource_limit-09,"Container restarted, memory usage was above 15 GB. This also happened last week.",resource_limit
+extra-resource_limit-10,"Concurrent job limit reached, sewing_output_hourly is queued.",resource_limit
+extra-resource_limit-10,"Concurrent job limit reached, dye_lot_import is queued.",resource_limit
+extra-resource_limit-10,"Concurrent job limit reached, shipment_tracker is queued. Please check before the 08:00 planning meeting.",resource_limit
+extra-resource_limit-10,"Concurrent job limit reached, order_sync is queued. Morning report is blocked.",resource_limit
+extra-resource_limit-11,Worker pool is at maximum size and cannot scale out. Please check before the 08:00 planning meeting.,resource_limit
+extra-resource_limit-11,Worker pool is at maximum size and cannot scale out.,resource_limit
+extra-resource_limit-11,Worker pool is at maximum size and cannot scale out.,resource_limit
+extra-resource_limit-11,Worker pool is at maximum size and cannot scale out. This also happened last week.,resource_limit
+extra-resource_limit-12,Shuffle of fct_fabric_usage ran out of storage. This also happened last week.,resource_limit
+extra-resource_limit-12,Shuffle of dim_style ran out of storage. The production dashboard is affected.,resource_limit
+extra-resource_limit-12,Shuffle of stg_shipments ran out of storage. Run is marked failed in Airflow.,resource_limit
+extra-resource_limit-12,Shuffle of dim_style ran out of storage. Run is marked failed in Airflow.,resource_limit
+extra-resource_limit-13,"Compute cost cap reached for the project, query on dim_plant stopped. This also happened last week.",resource_limit
+extra-resource_limit-13,"Compute cost cap reached for the project, query on dim_plant stopped. This also happened last week.",resource_limit
+extra-resource_limit-13,"Compute cost cap reached for the project, query on dim_plant stopped. This also happened last week.",resource_limit
+extra-resource_limit-13,"Compute cost cap reached for the project, query on fct_defects stopped.",resource_limit
+extra-resource_limit-14,"Execution timeout, query on dim_plant is too heavy for the reservation. Retry 2 of 3 failed.",resource_limit
+extra-resource_limit-14,"Execution timeout, query on stg_purchase_orders is too heavy for the reservation. This also happened last week.",resource_limit
+extra-resource_limit-14,"Execution timeout, query on stg_shipments is too heavy for the reservation. Run is marked failed in Airflow.",resource_limit
+extra-resource_limit-14,"Execution timeout, query on fct_fabric_usage is too heavy for the reservation. The production dashboard is affected.",resource_limit
+extra-resource_limit-15,"Node pool exhausted, pods for sewing_output_hourly cannot be scheduled. Morning report is blocked.",resource_limit
+extra-resource_limit-15,"Node pool exhausted, pods for payroll_hours_feed cannot be scheduled.",resource_limit
+extra-resource_limit-15,"Node pool exhausted, pods for fabric_inventory_daily cannot be scheduled. Please check before the 08:00 planning meeting.",resource_limit
+extra-resource_limit-15,"Node pool exhausted, pods for sewing_output_hourly cannot be scheduled. The production dashboard is affected.",resource_limit
+extra-resource_limit-16,Maximum number of connections reached on the database server. Morning report is blocked.,resource_limit
+extra-resource_limit-16,Maximum number of connections reached on the database server. This also happened last week.,resource_limit
+extra-resource_limit-16,Maximum number of connections reached on the database server. This also happened last week.,resource_limit
+extra-resource_limit-16,Maximum number of connections reached on the database server. This also happened last week.,resource_limit
+extra-resource_limit-17,"Heap usage at 43 percent, garbage collection overhead in sewing_output_hourly. Run is marked failed in Airflow.",resource_limit
+extra-resource_limit-17,"Heap usage at 68 percent, garbage collection overhead in sewing_output_hourly. Retry 2 of 3 failed.",resource_limit
+extra-resource_limit-17,"Heap usage at 10 percent, garbage collection overhead in dye_lot_import. The production dashboard is affected.",resource_limit
+extra-resource_limit-17,"Heap usage at 35 percent, garbage collection overhead in cutting_plan_load. The production dashboard is affected.",resource_limit
+extra-resource_limit-18,Quota for streaming inserts exceeded on fct_defects. Retry 2 of 3 failed.,resource_limit
+extra-resource_limit-18,Quota for streaming inserts exceeded on dim_style. The production dashboard is affected.,resource_limit
+extra-resource_limit-18,Quota for streaming inserts exceeded on stg_shipments.,resource_limit
+extra-resource_limit-18,Quota for streaming inserts exceeded on fct_fabric_usage. The production dashboard is affected.,resource_limit
+extra-resource_limit-19,"Not enough compute resources, dye_lot_import runs very slowly. This also happened last week.",resource_limit
+extra-resource_limit-19,"Not enough compute resources, sewing_output_hourly runs very slowly. The production dashboard is affected.",resource_limit
+extra-resource_limit-19,"Not enough compute resources, quality_inspection_etl runs very slowly. This also happened last week.",resource_limit
+extra-resource_limit-19,"Not enough compute resources, dye_lot_import runs very slowly.",resource_limit
+extra-resource_limit-20,Process terminated by the kernel because memory ran out.,resource_limit
+extra-resource_limit-20,Process terminated by the kernel because memory ran out.,resource_limit
+extra-resource_limit-20,Process terminated by the kernel because memory ran out.,resource_limit
+extra-resource_limit-20,Process terminated by the kernel because memory ran out. Run is marked failed in Airflow.,resource_limit
+extra-resource_limit-21,Backlog grows because workers are fully loaded at 54 percent CPU. Retry 2 of 3 failed.,resource_limit
+extra-resource_limit-21,Backlog grows because workers are fully loaded at 16 percent CPU.,resource_limit
+extra-resource_limit-21,Backlog grows because workers are fully loaded at 63 percent CPU. Morning report is blocked.,resource_limit
+extra-resource_limit-21,Backlog grows because workers are fully loaded at 95 percent CPU. Run is marked failed in Airflow.,resource_limit
+extra-resource_limit-22,Persistent disk quota of 16 TB is used up. Please check before the 08:00 planning meeting.,resource_limit
+extra-resource_limit-22,Persistent disk quota of 61 TB is used up. Morning report is blocked.,resource_limit
+extra-resource_limit-22,Persistent disk quota of 15 TB is used up. Retry 2 of 3 failed.,resource_limit
+extra-resource_limit-22,Persistent disk quota of 32 TB is used up. This also happened last week.,resource_limit
+extra-resource_limit-23,Machine type is too small for the join in fabric_inventory_daily. Retry 2 of 3 failed.,resource_limit
+extra-resource_limit-23,Machine type is too small for the join in fabric_inventory_daily.,resource_limit
+extra-resource_limit-23,Machine type is too small for the join in sewing_output_hourly. Please check before the 08:00 planning meeting.,resource_limit
+extra-resource_limit-23,Machine type is too small for the join in cutting_plan_load. Retry 2 of 3 failed.,resource_limit
+extra-upstream_delay-00,"Input file for shipment_tracker is missing, vendor has not sent it. Run is marked failed in Airflow.",upstream_delay
+extra-upstream_delay-00,"Input file for sewing_output_hourly is missing, vendor has not sent it. This also happened last week.",upstream_delay
+extra-upstream_delay-00,"Input file for fabric_inventory_daily is missing, vendor has not sent it. Morning report is blocked.",upstream_delay
+extra-upstream_delay-00,"Input file for fabric_inventory_daily is missing, vendor has not sent it. Run is marked failed in Airflow.",upstream_delay
+extra-upstream_delay-01,Source extract for fct_line_output is delayed. This also happened last week.,upstream_delay
+extra-upstream_delay-01,Source extract for dim_plant is delayed. The production dashboard is affected.,upstream_delay
+extra-upstream_delay-01,Source extract for fct_defects is delayed. Morning report is blocked.,upstream_delay
+extra-upstream_delay-01,Source extract for stg_purchase_orders is delayed. Retry 2 of 3 failed.,upstream_delay
+extra-upstream_delay-02,sewing_output_hourly still waiting for the upstream job to complete. This also happened last week.,upstream_delay
+extra-upstream_delay-02,order_sync still waiting for the upstream job to complete.,upstream_delay
+extra-upstream_delay-02,shipment_tracker still waiting for the upstream job to complete. Please check before the 08:00 planning meeting.,upstream_delay
+extra-upstream_delay-02,shipment_tracker still waiting for the upstream job to complete. Morning report is blocked.,upstream_delay
+extra-upstream_delay-03,No data received from the plant gateway for 81 minutes. Morning report is blocked.,upstream_delay
+extra-upstream_delay-03,No data received from the plant gateway for 31 minutes. Morning report is blocked.,upstream_delay
+extra-upstream_delay-03,No data received from the plant gateway for 52 minutes. Retry 2 of 3 failed.,upstream_delay
+extra-upstream_delay-03,No data received from the plant gateway for 89 minutes. This also happened last week.,upstream_delay
+extra-upstream_delay-04,ERP export did not arrive on time.,upstream_delay
+extra-upstream_delay-04,ERP export did not arrive on time. Please check before the 08:00 planning meeting.,upstream_delay
+extra-upstream_delay-04,ERP export did not arrive on time. The production dashboard is affected.,upstream_delay
+extra-upstream_delay-04,ERP export did not arrive on time. Run is marked failed in Airflow.,upstream_delay
+extra-upstream_delay-05,"stg_attendance not refreshed, the source load is running late. This also happened last week.",upstream_delay
+extra-upstream_delay-05,"fct_line_output not refreshed, the source load is running late.",upstream_delay
+extra-upstream_delay-05,"stg_purchase_orders not refreshed, the source load is running late. Retry 2 of 3 failed.",upstream_delay
+extra-upstream_delay-05,"stg_shipments not refreshed, the source load is running late. Morning report is blocked.",upstream_delay
+extra-upstream_delay-06,Upstream dependency is overdue by 48 minutes. This also happened last week.,upstream_delay
+extra-upstream_delay-06,Upstream dependency is overdue by 29 minutes. Morning report is blocked.,upstream_delay
+extra-upstream_delay-06,Upstream dependency is overdue by 35 minutes. This also happened last week.,upstream_delay
+extra-upstream_delay-06,Upstream dependency is overdue by 52 minutes. Please check before the 08:00 planning meeting.,upstream_delay
+extra-upstream_delay-07,Expected delivery of the supplier file has been missed. Morning report is blocked.,upstream_delay
+extra-upstream_delay-07,Expected delivery of the supplier file has been missed. Run is marked failed in Airflow.,upstream_delay
+extra-upstream_delay-07,Expected delivery of the supplier file has been missed. Retry 2 of 3 failed.,upstream_delay
+extra-upstream_delay-07,Expected delivery of the supplier file has been missed. This also happened last week.,upstream_delay
+extra-upstream_delay-08,Data for today is not available yet from the source system.,upstream_delay
+extra-upstream_delay-08,Data for today is not available yet from the source system.,upstream_delay
+extra-upstream_delay-08,Data for today is not available yet from the source system. This also happened last week.,upstream_delay
+extra-upstream_delay-08,Data for today is not available yet from the source system. Retry 2 of 3 failed.,upstream_delay
+extra-upstream_delay-09,Partner system is offline so no files were delivered.,upstream_delay
+extra-upstream_delay-09,Partner system is offline so no files were delivered. This also happened last week.,upstream_delay
+extra-upstream_delay-09,Partner system is offline so no files were delivered.,upstream_delay
+extra-upstream_delay-09,Partner system is offline so no files were delivered. Morning report is blocked.,upstream_delay
+extra-upstream_delay-10,Events on gateway-telemetry are arriving 9 minutes late.,upstream_delay
+extra-upstream_delay-10,Events on order-updates are arriving 64 minutes late.,upstream_delay
+extra-upstream_delay-10,Events on machine-events are arriving 25 minutes late. Run is marked failed in Airflow.,upstream_delay
+extra-upstream_delay-10,Events on machine-events are arriving 94 minutes late. Retry 2 of 3 failed.,upstream_delay
+extra-upstream_delay-11,Scheduled feed has not landed in the bucket. Run is marked failed in Airflow.,upstream_delay
+extra-upstream_delay-11,Scheduled feed has not landed in the bucket. Retry 2 of 3 failed.,upstream_delay
+extra-upstream_delay-11,Scheduled feed has not landed in the bucket. Retry 2 of 3 failed.,upstream_delay
+extra-upstream_delay-11,Scheduled feed has not landed in the bucket. Please check before the 08:00 planning meeting.,upstream_delay
+extra-upstream_delay-12,"Waiting for the previous pipeline, fabric_inventory_daily has not started. Please check before the 08:00 planning meeting.",upstream_delay
+extra-upstream_delay-12,"Waiting for the previous pipeline, dye_lot_import has not started. This also happened last week.",upstream_delay
+extra-upstream_delay-12,"Waiting for the previous pipeline, sewing_output_hourly has not started.",upstream_delay
+extra-upstream_delay-12,"Waiting for the previous pipeline, fabric_inventory_daily has not started. The production dashboard is affected.",upstream_delay
+extra-upstream_delay-13,Source database is in maintenance and the export is postponed. Please check before the 08:00 planning meeting.,upstream_delay
+extra-upstream_delay-13,Source database is in maintenance and the export is postponed. Run is marked failed in Airflow.,upstream_delay
+extra-upstream_delay-13,Source database is in maintenance and the export is postponed.,upstream_delay
+extra-upstream_delay-13,Source database is in maintenance and the export is postponed. Please check before the 08:00 planning meeting.,upstream_delay
+extra-upstream_delay-14,Lag on machine-events is because the gateway stopped sending. Please check before the 08:00 planning meeting.,upstream_delay
+extra-upstream_delay-14,Lag on quality-scans is because the gateway stopped sending. Run is marked failed in Airflow.,upstream_delay
+extra-upstream_delay-14,Lag on gateway-telemetry is because the gateway stopped sending. Retry 2 of 3 failed.,upstream_delay
+extra-upstream_delay-14,Lag on quality-scans is because the gateway stopped sending. The production dashboard is affected.,upstream_delay
+extra-upstream_delay-15,"File sensor for stg_shipments reached its deadline, nothing was delivered. Retry 2 of 3 failed.",upstream_delay
+extra-upstream_delay-15,"File sensor for stg_attendance reached its deadline, nothing was delivered. The production dashboard is affected.",upstream_delay
+extra-upstream_delay-15,"File sensor for fct_defects reached its deadline, nothing was delivered. Retry 2 of 3 failed.",upstream_delay
+extra-upstream_delay-15,"File sensor for stg_purchase_orders reached its deadline, nothing was delivered. The production dashboard is affected.",upstream_delay
+extra-upstream_delay-16,Latest partition of fct_line_output has not been published by the source. Retry 2 of 3 failed.,upstream_delay
+extra-upstream_delay-16,Latest partition of stg_shipments has not been published by the source. Run is marked failed in Airflow.,upstream_delay
+extra-upstream_delay-16,Latest partition of fct_line_output has not been published by the source.,upstream_delay
+extra-upstream_delay-16,Latest partition of dim_style has not been published by the source. Run is marked failed in Airflow.,upstream_delay
+extra-upstream_delay-17,"Stale data in stg_attendance, upstream sync is behind schedule. Retry 2 of 3 failed.",upstream_delay
+extra-upstream_delay-17,"Stale data in stg_purchase_orders, upstream sync is behind schedule. Run is marked failed in Airflow.",upstream_delay
+extra-upstream_delay-17,"Stale data in dim_plant, upstream sync is behind schedule. Run is marked failed in Airflow.",upstream_delay
+extra-upstream_delay-17,"Stale data in fct_line_output, upstream sync is behind schedule. Please check before the 08:00 planning meeting.",upstream_delay
+extra-upstream_delay-18,Month end processing in the ERP is holding back the feed. Run is marked failed in Airflow.,upstream_delay
+extra-upstream_delay-18,Month end processing in the ERP is holding back the feed. The production dashboard is affected.,upstream_delay
+extra-upstream_delay-18,Month end processing in the ERP is holding back the feed. Morning report is blocked.,upstream_delay
+extra-upstream_delay-18,Month end processing in the ERP is holding back the feed.,upstream_delay
+extra-upstream_delay-19,The supplier portal is down and today's data is pending. This also happened last week.,upstream_delay
+extra-upstream_delay-19,The supplier portal is down and today's data is pending. Retry 2 of 3 failed.,upstream_delay
+extra-upstream_delay-19,The supplier portal is down and today's data is pending. Please check before the 08:00 planning meeting.,upstream_delay
+extra-upstream_delay-19,The supplier portal is down and today's data is pending. The production dashboard is affected.,upstream_delay
+extra-upstream_delay-20,Batch from the night shift has not come in yet. The production dashboard is affected.,upstream_delay
+extra-upstream_delay-20,Batch from the night shift has not come in yet. The production dashboard is affected.,upstream_delay
+extra-upstream_delay-20,Batch from the night shift has not come in yet. Retry 2 of 3 failed.,upstream_delay
+extra-upstream_delay-20,Batch from the night shift has not come in yet.,upstream_delay
+extra-upstream_delay-21,Upstream team has not released the data for fct_defects. Retry 2 of 3 failed.,upstream_delay
+extra-upstream_delay-21,Upstream team has not released the data for fct_line_output. This also happened last week.,upstream_delay
+extra-upstream_delay-21,Upstream team has not released the data for fct_defects. The production dashboard is affected.,upstream_delay
+extra-upstream_delay-21,Upstream team has not released the data for fct_fabric_usage. The production dashboard is affected.,upstream_delay
+extra-upstream_delay-22,Telemetry stopped arriving from the sewing floor 50 hours ago. Run is marked failed in Airflow.,upstream_delay
+extra-upstream_delay-22,Telemetry stopped arriving from the sewing floor 17 hours ago.,upstream_delay
+extra-upstream_delay-22,Telemetry stopped arriving from the sewing floor 53 hours ago.,upstream_delay
+extra-upstream_delay-22,Telemetry stopped arriving from the sewing floor 28 hours ago. Retry 2 of 3 failed.,upstream_delay
+extra-upstream_delay-23,"Delayed handoff from the source, cutting_plan_load is on hold. This also happened last week.",upstream_delay
+extra-upstream_delay-23,"Delayed handoff from the source, fabric_inventory_daily is on hold. This also happened last week.",upstream_delay
+extra-upstream_delay-23,"Delayed handoff from the source, sewing_output_hourly is on hold. The production dashboard is affected.",upstream_delay
+extra-upstream_delay-23,"Delayed handoff from the source, shipment_tracker is on hold. The production dashboard is affected.",upstream_delay

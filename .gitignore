@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+artifacts/
+build/
+.env
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+.terraform/
+*.tfplan
+*credentials*.json
+gha-creds-*.json

@@ -1,0 +1,36 @@
+digraph architecture {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=15, nodesep=0.3, ranksep=0.5, compound=true, newrank=true]
+  node  [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", fillcolor=white, color="#5f6368", margin="0.14,0.08"]
+  edge  [fontname="Helvetica", fontsize=10, color="#5f6368", fontcolor="#3c4043"]
+
+  subgraph cluster_train {
+    label="1. Train and register  (GitHub Actions: train.yml, then Vertex AI Pipelines)"; labeljust=l; style="rounded,filled"; fillcolor="#e8f0fe"; color="#aecbfa"
+    push [label="Push to main"]; image [label="Build image\nArtifact Registry"]; validate [label="Validate data"]; train [label="Train"]
+    evaluate [label="Evaluate on\nheld-out templates"]; gate [label="Release gate", shape=diamond, style=filled, fillcolor="#fef7e0", margin="0.02"]
+    reject [label="Reject\nrun fails, nothing registered", fillcolor="#fce8e6", color="#d93025"]
+    push -> image -> validate -> train -> evaluate -> gate; gate -> reject [label="fail"]
+  }
+  subgraph cluster_release {
+    label="2. Approve and deploy  (GitHub Actions: deploy.yml)"; labeljust=l; style="rounded,filled"; fillcolor="#e6f4ea"; color="#a8dab5"
+    registry [label="Vertex AI Model Registry\ncandidate, approved-vN"]; person [label="Person approves\nthe version", fillcolor="#fef7e0"]
+    deploy [label="Check approval,\ndeploy, verify"]; endpoint [label="Vertex AI Endpoint\nIAM required", fillcolor="#ceead6"]
+    registry -> person -> deploy; deploy -> endpoint
+    endpoint -> deploy [label="check failed:\nrestore old version", style=dashed, color="#d93025", constraint=false]
+  }
+  gate -> registry [label="pass"]
+
+  subgraph cluster_app {
+    label="3. Triage an incident  (application)"; labeljust=l; style="rounded,filled"; fillcolor="#f3e8fd"; color="#d7aefb"
+    incident [label="Failure alert\nfrom a pipeline"]; redact [label="Redact PII\nlocal rules +\nSensitive Data Protection"]
+    classify [label="Classify\nand route"]; armor1 [label="Model Armor\nscreen prompt"]; gemini [label="Gemini on Vertex AI\nwrite handover note", fillcolor="#e9d2fd"]
+    checks [label="Validate output\nformat, evidence,\ncommands, PII"]; armor2 [label="Model Armor\nscreen reply"]; engineer [label="Assigned team\ngets the handover"]
+    fallback [label="Safe fixed template\n+ human review", fillcolor="#fce8e6", color="#d93025"]
+    incident -> redact -> classify -> armor1 -> gemini -> checks -> armor2 -> engineer
+    checks -> gemini [label="one retry", constraint=false]
+    redact -> fallback [style=dashed, color="#d93025"]; armor1 -> fallback [style=dashed, color="#d93025"]
+    gemini -> fallback [style=dashed, color="#d93025"]; checks -> fallback [style=dashed, color="#d93025"]
+    armor2 -> fallback [style=dashed, color="#d93025"]; fallback -> engineer
+  }
+  classify -> endpoint [label="authenticated request", dir=both, constraint=false]
+  push -> incident [style=invis]; push -> registry [style=invis]
+}

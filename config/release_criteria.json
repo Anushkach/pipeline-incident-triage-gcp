@@ -1,0 +1,6 @@
+{
+  "macro_f1": {"minimum": 0.75, "why": "Every category routes to a different team, so all five count equally."},
+  "access_permission_recall": {"minimum": 0.80, "why": "A missed permission incident goes to a team that cannot fix it. This is the failure scenario in the proposal."},
+  "worst_class_recall": {"minimum": 0.60, "why": "Stops a good average from hiding one category the model cannot recognise."},
+  "test_rows": {"minimum": 100, "why": "Stops a release being judged on too little evidence."}
+}

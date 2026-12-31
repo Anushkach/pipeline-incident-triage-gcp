@@ -1,0 +1,5 @@
+{
+  "incident_id": "INC-1002",
+  "reported_by": "Ruwan Silva",
+  "message": "order_sync failed: column ship_date not found in source table stg_purchase_orders after the ERP release last night. Contact ruwan.silva@example.com."
+}

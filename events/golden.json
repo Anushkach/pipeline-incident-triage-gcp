@@ -1,0 +1,7 @@
+[
+  {"text": "403 Forbidden, the service account has no permission to read the table", "category": "access_permission"},
+  {"text": "Duplicate rows and null values found in the defects table", "category": "data_quality"},
+  {"text": "Job was killed because it ran out of memory", "category": "resource_limit"},
+  {"text": "Column was renamed in the source and the load no longer matches the schema", "category": "schema_change"},
+  {"text": "The supplier file has not arrived and the job is still waiting", "category": "upstream_delay"}
+]

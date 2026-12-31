@@ -1,0 +1,47 @@
+name: Deploy approved model
+
+# Deploys, or rolls back to, one version that a person has approved in Model Registry.
+on:
+  workflow_dispatch:
+    inputs:
+      model_version:
+        description: Approved Model Registry version number (use an older one to roll back)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: production-endpoint
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 75
+    env:
+      GCP_PROJECT: ${{ vars.GCP_PROJECT }}
+      GCP_REGION: ${{ vars.GCP_REGION }}
+      ENDPOINT_ID: ${{ vars.ENDPOINT_ID }}
+      MODEL_VERSION: ${{ inputs.model_version }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-*.txt
+      - run: pip install -q -r requirements-dev.txt
+      - name: Log in to Google Cloud without a key
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: ${{ vars.DEPLOYER_SA }}
+      - name: Deploy and verify
+        run: python scripts/deploy_model.py --version "$MODEL_VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
