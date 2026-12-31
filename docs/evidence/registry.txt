@@ -1,0 +1,5 @@
+$ python scripts/registry.py list
+v1  release=r3-2820d27  aliases=default,approved-v1
+    APPROVED by Anushkach at 2026-12-31 09:28 UTC: Metrics reviewed, all criteria passed. macro_f1=0.9664, access_permission_recall=1.0, worst_class_recall=0.8333
+v2  release=r5-2820d27  aliases=candidate
+    PENDING APPROVAL. macro_f1=0.9664, access_permission_recall=1.0, worst_class_recall=0.8333

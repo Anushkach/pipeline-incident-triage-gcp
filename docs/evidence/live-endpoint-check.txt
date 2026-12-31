@@ -1,0 +1,6 @@
+$ python scripts/deploy_model.py --version 1
+Approval found: APPROVED by Anushkach at 2026-12-31 09:28 UTC: Metrics reviewed, all criteria passed. macro_f1=0.9664, access_permission_recall=1.0, worst_class_recall=0.8333
+Version 1 already has all the traffic. Verifying it.
+  serving version=1, known incidents correct=5/5, request without credentials=HTTP 401
+VERIFIED: version 1 is serving.
+exit code 0

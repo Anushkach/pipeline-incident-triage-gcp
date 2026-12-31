@@ -48,7 +48,7 @@ def validate(raw, source, names=()):
     """Return a HandoverNote, or raise UnsafeOutput / InvalidOutput."""
     for reason, pattern in DANGEROUS.items():
         if re.search(pattern, raw, re.I):
-            raise UnsafeOutput(f"reply contained a {reason}")
+            raise UnsafeOutput(f"reply blocked for unsafe content: {reason}")
     leaked = find_pii(raw, names)
     if leaked:
         raise UnsafeOutput(f"reply contained personal data: {', '.join(leaked)}")

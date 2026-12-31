@@ -1,0 +1,11 @@
+$ python scripts/gate_failure_demo.py
+Training on data with 70% wrong labels, as if an upstream labelling job had broken.
+
+  FAIL  macro_f1                   0.1754   (minimum 0.75)
+  FAIL  access_permission_recall   0.25     (minimum 0.8)
+  FAIL  worst_class_recall         0.0417   (minimum 0.6)
+  PASS  test_rows                  120      (minimum 100)
+GATE: FAILED
+
+Registration refused. Calls made to Model Registry: 0
+exit code 0

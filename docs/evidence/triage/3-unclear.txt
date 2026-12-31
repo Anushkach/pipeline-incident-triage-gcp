@@ -1,0 +1,33 @@
+$ python -m incident_triage.cli events/unclear.json
+Redaction      removed nothing
+ML endpoint    data_quality score=0.5368 model version=1 -> data-governance
+Prompt screen  passed Model Armor
+Validation     format, evidence, numbers, commands and PII checks passed
+Reply screen   passed Model Armor
+{
+  "incident_id": "INC-1004",
+  "assigned_team": "data-governance",
+  "prediction": {
+    "score": 0.5368,
+    "category": "data_quality",
+    "team": "data-governance",
+    "release": "r3-2820d27",
+    "model_version": "1"
+  },
+  "handover": {
+    "summary": "An unresolved issue was reported where an unspecified 'thing' from yesterday looked odd, requiring further investigation.",
+    "severity": "low",
+    "suspected_cause": "The exact cause is unknown due to the highly vague nature of the report.",
+    "evidence": [
+      "Something looks odd with the thing from yesterday, can somebody have a look please."
+    ],
+    "next_steps": [
+      "Contact the reporter to clarify what specific 'thing' and dataset or system they are referring to.",
+      "Review data platform logs and job execution history from the previous day for any anomalies."
+    ]
+  },
+  "handover_source": "gemini",
+  "pii_removed": [],
+  "needs_human_review": false,
+  "review_reasons": []
+}

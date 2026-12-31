@@ -1,0 +1,38 @@
+$ python -m incident_triage.cli events/permission.json --fault endpoint-down
+FAULT INJECTED: real call to an endpoint that does not exist
+Redaction      removed EMAIL_ADDRESS, EMPLOYEE_ID, IP_ADDRESS, PERSON_NAME, PHONE_NUMBER
+ML endpoint    FAILED: ApiError: HTTP 404: Endpoint `projects/gen-lang-client-0183173139/locations/us-central1/endpoints/1` not found. -> manual-triage
+Prompt screen  passed Model Armor
+Validation     format, evidence, numbers, commands and PII checks passed
+Reply screen   passed Model Armor
+{
+  "incident_id": "INC-1001",
+  "assigned_team": "manual-triage",
+  "prediction": null,
+  "handover": {
+    "summary": "The job sewing_output_hourly failed at 06:10 due to an Access Denied error on table fct_line_output, blocking the morning line report.",
+    "severity": "high",
+    "suspected_cause": "The service account appears to lack required read permissions on the fct_line_output table, possibly due to a recent access control change.",
+    "evidence": [
+      "sewing_output_hourly failed at 06:10.",
+      "Access Denied: the service account has no permission to read table fct_line_output."
+    ],
+    "next_steps": [
+      "Verify the IAM permissions assigned to the service account for the fct_line_output table.",
+      "Review recent access control or IAM policy changes in the data warehouse audit logs.",
+      "Check if the service account credentials or keys used by the job have expired or been rotated."
+    ]
+  },
+  "handover_source": "gemini",
+  "pii_removed": [
+    "EMAIL_ADDRESS",
+    "EMPLOYEE_ID",
+    "IP_ADDRESS",
+    "PERSON_NAME",
+    "PHONE_NUMBER"
+  ],
+  "needs_human_review": true,
+  "review_reasons": [
+    "classifier: unavailable (ApiError)"
+  ]
+}

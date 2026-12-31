@@ -1,0 +1,37 @@
+$ python -m incident_triage.cli events/schema.json
+Redaction      removed EMAIL_ADDRESS, PERSON_NAME
+ML endpoint    schema_change score=0.9578 model version=1 -> data-engineering
+Prompt screen  passed Model Armor
+Validation     format, evidence, numbers, commands and PII checks passed
+Reply screen   passed Model Armor
+{
+  "incident_id": "INC-1002",
+  "assigned_team": "data-engineering",
+  "prediction": {
+    "release": "r3-2820d27",
+    "team": "data-engineering",
+    "score": 0.9578,
+    "category": "schema_change",
+    "model_version": "1"
+  },
+  "handover": {
+    "summary": "The order_sync job failed due to a missing ship_date column in the stg_purchase_orders source table following an ERP release.",
+    "severity": "medium",
+    "suspected_cause": "The ERP release from last night likely modified the schema of the stg_purchase_orders table, removing or renaming the ship_date column.",
+    "evidence": [
+      "order_sync failed: column ship_date not found in source table stg_purchase_orders after the ERP release last night."
+    ],
+    "next_steps": [
+      "Verify the current schema of the stg_purchase_orders table to see if the column was renamed or dropped.",
+      "Contact [EMAIL_ADDRESS] to gather details regarding the ERP release changes.",
+      "Check the ERP release documentation for any schema modifications affecting purchase orders."
+    ]
+  },
+  "handover_source": "gemini",
+  "pii_removed": [
+    "EMAIL_ADDRESS",
+    "PERSON_NAME"
+  ],
+  "needs_human_review": false,
+  "review_reasons": []
+}

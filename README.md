@@ -85,6 +85,8 @@ Run **Deploy approved model** with the number of an older approved version. The 
 3. checks that the endpoint reports the requested version, routes all five known incidents correctly, and refuses a request without credentials;
 4. removes the replaced version only after those checks pass, or returns traffic to it if they fail.
 
+A live rollback was not run. Automated tests cover the steps, including a failed check. Allow about 20 minutes, because Vertex AI has to start a machine for the older version.
+
 ## Clean up
 
 ```bash
@@ -97,6 +99,7 @@ This undeploys and deletes the models, then runs `terraform destroy`. The endpoi
 
 - The same author wrote the training and test wording, so the scores are higher than real logs would give. A real release needs labelled incidents from production.
 - The first model failed the gate with macro-F1 0.62. More training wording was added, and the design was chosen by cross-validation on training data. The thresholds and test rows did not change.
+- The classifier always picks one of its five categories. A vague message such as `events/unclear.json` scored 0.54, just above the 0.50 cut-off, and was routed without a person. The cut-off was [chosen from cross-validation](docs/evidence/score-cutoff.txt), so it was not raised to fit one example. A real system needs an "other" category.
 - Personal data patterns cover Sri Lankan phone and identity numbers. Other formats rely on Sensitive Data Protection.
 - Approval is an alias. The deployment workflow has no permission to set it, but a project owner does.
 

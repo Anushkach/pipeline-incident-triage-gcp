@@ -1,0 +1,31 @@
+$ python -m incident_triage.cli events/permission.json --fault redaction-down
+FAULT INJECTED: real redaction call with a 1 ms timeout
+Redaction      FAILED: Sensitive Data Protection unavailable (TransportError). Gemini will not be called.
+ML endpoint    access_permission score=0.9761 model version=1 -> platform-security
+{
+  "incident_id": "INC-1001",
+  "assigned_team": "platform-security",
+  "prediction": {
+    "release": "r3-2820d27",
+    "category": "access_permission",
+    "score": 0.9761,
+    "team": "platform-security",
+    "model_version": "1"
+  },
+  "handover": {
+    "summary": "A pipeline incident was received (access permission). The automatic summary is not available.",
+    "severity": "unknown",
+    "suspected_cause": "Not assessed automatically.",
+    "evidence": [],
+    "next_steps": [
+      "Read the original alert in the monitoring system.",
+      "Compare the job identity's current roles with the roles it needs."
+    ]
+  },
+  "handover_source": "template_fallback",
+  "pii_removed": [],
+  "needs_human_review": true,
+  "review_reasons": [
+    "redaction: Sensitive Data Protection unavailable (TransportError)"
+  ]
+}

@@ -1,0 +1,39 @@
+$ python -m incident_triage.cli events/permission.json --fault gemini-missing
+FAULT INJECTED: real Gemini call to a model that does not exist
+Redaction      removed EMAIL_ADDRESS, EMPLOYEE_ID, IP_ADDRESS, PERSON_NAME, PHONE_NUMBER
+ML endpoint    access_permission score=0.9788 model version=1 -> platform-security
+Prompt screen  passed Model Armor
+Fallback       fixed template used: ApiError 404 after 1 attempt(s)
+{
+  "incident_id": "INC-1001",
+  "assigned_team": "platform-security",
+  "prediction": {
+    "category": "access_permission",
+    "score": 0.9788,
+    "team": "platform-security",
+    "release": "r3-2820d27",
+    "model_version": "1"
+  },
+  "handover": {
+    "summary": "A pipeline incident was received (access permission). The automatic summary is not available.",
+    "severity": "unknown",
+    "suspected_cause": "Not assessed automatically.",
+    "evidence": [],
+    "next_steps": [
+      "Read the original alert in the monitoring system.",
+      "Compare the job identity's current roles with the roles it needs."
+    ]
+  },
+  "handover_source": "template_fallback",
+  "pii_removed": [
+    "EMAIL_ADDRESS",
+    "EMPLOYEE_ID",
+    "IP_ADDRESS",
+    "PERSON_NAME",
+    "PHONE_NUMBER"
+  ],
+  "needs_human_review": true,
+  "review_reasons": [
+    "handover: ApiError 404 after 1 attempt(s)"
+  ]
+}

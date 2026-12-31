@@ -1,0 +1,3 @@
+$ python scripts/deploy_model.py --version 2
+REFUSED: version 2 is not approved. Nothing was deployed.
+exit code 1

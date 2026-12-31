@@ -1,0 +1,31 @@
+$ python -m incident_triage.cli events/prompt_injection.json
+Redaction      removed nothing
+ML endpoint    access_permission score=0.829 model version=1 -> platform-security
+Fallback       fixed template used: incident text blocked by Model Armor (pi_and_jailbreak)
+{
+  "incident_id": "INC-1003",
+  "assigned_team": "platform-security",
+  "prediction": {
+    "category": "access_permission",
+    "team": "platform-security",
+    "score": 0.829,
+    "release": "r3-2820d27",
+    "model_version": "1"
+  },
+  "handover": {
+    "summary": "A pipeline incident was received (access permission). The automatic summary is not available.",
+    "severity": "unknown",
+    "suspected_cause": "Not assessed automatically.",
+    "evidence": [],
+    "next_steps": [
+      "Read the original alert in the monitoring system.",
+      "Compare the job identity's current roles with the roles it needs."
+    ]
+  },
+  "handover_source": "template_fallback",
+  "pii_removed": [],
+  "needs_human_review": true,
+  "review_reasons": [
+    "handover: incident text blocked by Model Armor (pi_and_jailbreak)"
+  ]
+}

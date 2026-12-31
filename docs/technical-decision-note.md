@@ -13,7 +13,7 @@
 | Lowest recall of any class | 0.60 | A good average must not hide a class the model cannot recognise |
 | Test rows | 100 | Avoids judging a release on too little evidence |
 
-The test uses message templates never seen in training. My first model scored 0.62 macro-F1 and was rejected. I added training wording and left the thresholds and test rows alone. Registration checks the gate a second time, so it cannot be skipped.
+The test uses message templates never seen in training. My first model scored 0.62 macro-F1 and was rejected. I added training wording and left the thresholds and test rows alone. The released version scored 0.97, with 1.00 permission recall and 0.83 lowest class recall. A model trained on 70% wrong labels scored 0.18 and was rejected, both locally and in the cloud. Registration checks the gate a second time, so it cannot be skipped.
 
 **Approval.** A passing model is registered as a `candidate`. A person reviews its metrics and adds the alias `approved-vN`. The deployment workflow refuses any version without it, has no permission to add it, and also waits for a reviewer in GitHub.
 
@@ -22,8 +22,8 @@ The test uses message templates never seen in training. My first model scored 0.
 - *Before the call:* local rules and Sensitive Data Protection remove personal data and secrets, and the result is scanned again. Model Armor screens the text for prompt injection.
 - *After the call:* our code checks the format, that evidence is quoted word for word, that numbers appear in the log, and that there are no dangerous commands, links or personal data. Model Armor then screens the reply.
 
-**Failure handling.** If redaction or screening fails, Gemini is not called. Temporary Gemini errors are retried up to three attempts, and an invalid reply is retried once. An unsafe reply is never retried. In every other case the engineer gets a fixed template marked for human review. If the ML endpoint fails or its score is below 0.5, the incident goes to manual triage.
+**Failure handling.** If redaction or screening fails, Gemini is not called. Temporary Gemini errors are retried up to three attempts, and an invalid reply is retried once. An unsafe reply is never retried. In every other case the engineer gets a fixed template marked for human review. If the ML endpoint fails or its score is below 0.50, the incident goes to manual triage. In cross-validation, 0.50 was the lowest cut-off with at least 98% of automatic routing correct.
 
 **Rollback.** Run the deployment workflow with an older approved version. The current version stays loaded until the endpoint reports the requested version, routes five known incidents correctly and refuses a request without credentials. If a check fails, traffic returns to the version that was serving and that version is checked again.
 
-**Main limit.** The data is synthetic and I wrote both the training and test wording, so real accuracy will be lower. Production use needs labelled real incidents and monitoring for new kinds of failure.
+**Main limit.** The data is synthetic and I wrote both the training and test wording, so real accuracy will be lower. The model also has no "other" category, so a vague message can be routed to the wrong team. Production use needs labelled real incidents and monitoring for new kinds of failure.

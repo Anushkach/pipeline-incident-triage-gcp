@@ -1,0 +1,40 @@
+$ python -m incident_triage.cli events/permission.json
+Redaction      removed EMAIL_ADDRESS, EMPLOYEE_ID, IP_ADDRESS, PERSON_NAME, PHONE_NUMBER
+ML endpoint    access_permission score=0.9788 model version=1 -> platform-security
+Prompt screen  passed Model Armor
+Validation     format, evidence, numbers, commands and PII checks passed
+Reply screen   passed Model Armor
+{
+  "incident_id": "INC-1001",
+  "assigned_team": "platform-security",
+  "prediction": {
+    "score": 0.9788,
+    "category": "access_permission",
+    "release": "r3-2820d27",
+    "team": "platform-security",
+    "model_version": "1"
+  },
+  "handover": {
+    "summary": "The sewing_output_hourly job failed at 06:10 due to an Access Denied error, blocking the morning line report because the service account cannot read the fct_line_output table.",
+    "severity": "medium",
+    "suspected_cause": "The service account lacks permission to read table fct_line_output. It is unknown why or when the permissions were modified.",
+    "evidence": [
+      "sewing_output_hourly failed at 06:10. Access Denied: the service account has no permission to read table fct_line_output."
+    ],
+    "next_steps": [
+      "Verify the current IAM permissions of the service account on the fct_line_output table.",
+      "Check access control logs for any recent changes to permissions on the fct_line_output table.",
+      "Restore appropriate read access to the service account following standard security procedures."
+    ]
+  },
+  "handover_source": "gemini",
+  "pii_removed": [
+    "EMAIL_ADDRESS",
+    "EMPLOYEE_ID",
+    "IP_ADDRESS",
+    "PERSON_NAME",
+    "PHONE_NUMBER"
+  ],
+  "needs_human_review": false,
+  "review_reasons": []
+}

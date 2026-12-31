@@ -1,0 +1,91 @@
+{
+  "metrics": {
+    "macro_f1": 0.9664,
+    "access_permission_recall": 1.0,
+    "worst_class_recall": 0.8333,
+    "test_rows": 120,
+    "test_templates": 30,
+    "recall_by_class": {
+      "access_permission": 1.0,
+      "data_quality": 1.0,
+      "resource_limit": 1.0,
+      "schema_change": 0.8333,
+      "upstream_delay": 1.0
+    },
+    "confusion_matrix": {
+      "labels": [
+        "access_permission",
+        "data_quality",
+        "resource_limit",
+        "schema_change",
+        "upstream_delay"
+      ],
+      "rows": [
+        [
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          24,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          24,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          20,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          24
+        ]
+      ]
+    }
+  },
+  "gate": {
+    "passed": true,
+    "checks": [
+      {
+        "metric": "macro_f1",
+        "value": 0.9664,
+        "minimum": 0.75,
+        "passed": true
+      },
+      {
+        "metric": "access_permission_recall",
+        "value": 1.0,
+        "minimum": 0.8,
+        "passed": true
+      },
+      {
+        "metric": "worst_class_recall",
+        "value": 0.8333,
+        "minimum": 0.6,
+        "passed": true
+      },
+      {
+        "metric": "test_rows",
+        "value": 120,
+        "minimum": 100,
+        "passed": true
+      }
+    ]
+  }
+}
