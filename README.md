@@ -8,6 +8,8 @@ When a data pipeline fails, this prototype sends the incident to the right team 
 
 ![Architecture](docs/architecture.png)
 
+**New here? Start with the [project guide](docs/project-guide.md).**
+
 One-page [technical decision note](docs/technical-decision-note.md) · [Evidence](docs/evidence/README.md) · [Proposal](docs/proposal.md)
 
 ## Where each requirement is met
@@ -101,7 +103,7 @@ This undeploys and deletes the models, then runs `terraform destroy`. The endpoi
 - The first model failed the gate with macro-F1 0.62. More training wording was added, and the design was chosen by cross-validation on training data. The thresholds and test rows did not change.
 - The classifier always picks one of its five categories. A vague message such as `events/unclear.json` scored 0.54, just above the 0.50 cut-off, and was routed without a person. The cut-off was [chosen from cross-validation](docs/evidence/score-cutoff.txt), so it was not raised to fit one example. A real system needs an "other" category.
 - Personal data patterns cover Sri Lankan phone and identity numbers. Other formats rely on Sensitive Data Protection.
-- Approval is an alias. The deployment workflow has no permission to set it, but a project owner does.
+- Approval is an alias. The deployment workflow has no permission to set it, but a project owner does. So does the pipeline's service account, whose Vertex AI User role is broader than it needs.
 
 ## Reused work and own work
 
